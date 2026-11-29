@@ -13,41 +13,32 @@ export function Hero() {
 
   return (
     <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-white text-[#151515]">
-      <Container className="relative flex flex-col items-center pb-16 pt-12 text-center md:pb-24 md:pt-16">
-        <div className="relative flex w-full max-w-[880px] items-center justify-center">
-          <span
-            aria-hidden="true"
-            className="hero-floating-word absolute left-0 top-[20%] z-10 text-[clamp(1.1rem,3.8vw,2.7rem)] font-semibold tracking-[-0.025em] text-[#002FA7] sm:left-[5%]"
+      <Container className="relative flex flex-col items-center pb-16 pt-6 text-center md:pb-24 md:pt-10">
+        <div className="relative isolate w-full min-h-[480px] sm:min-h-[620px] lg:min-h-[720px]">
+          <h1
+            id="hero-title"
+            className="hero-name-behind pointer-events-none absolute inset-x-0 top-[22%] z-0 mx-auto w-full font-bold uppercase text-[#151515] sm:top-[34%] lg:top-[31%]"
           >
-            UI/UX
-          </span>
-          <span
-            aria-hidden="true"
-            className="hero-floating-word hero-floating-word-delay absolute right-0 top-[32%] z-10 text-[clamp(1.1rem,3.8vw,2.7rem)] font-semibold tracking-[-0.025em] text-[#002FA7] sm:right-[6%]"
-          >
-            WEB
-          </span>
-          <span
-            aria-hidden="true"
-            className="hero-floating-word hero-floating-word-delay-2 absolute bottom-[14%] left-[3%] z-10 text-[clamp(1rem,3.2vw,2.3rem)] font-semibold tracking-[-0.025em] text-[#002FA7] sm:left-[12%]"
-          >
-            VISUAL
-          </span>
-          <div className="relative z-0 w-full max-w-[370px] sm:max-w-[440px]">
+            <span className="block whitespace-nowrap">CARMEN MARÍA</span>
+            <span className="block whitespace-nowrap">PÉREZ</span>
+          </h1>
+
+          <div className="hero-figure relative z-20 mx-auto w-[min(76vw,310px)] pt-12 sm:w-[min(58vw,370px)] sm:pt-10 lg:w-[min(40vw,420px)] lg:pt-5">
             <Collectible />
           </div>
+
+          <span aria-hidden="true" className="hero-floating-word absolute left-[1%] top-[12%] z-30 font-bold text-[#002FA7] sm:left-[7%] sm:top-[18%]">
+            UI/UX
+          </span>
+          <span aria-hidden="true" className="hero-floating-word hero-floating-word-delay absolute right-[1%] top-[29%] z-30 font-bold text-[#002FA7] sm:right-[8%] sm:top-[27%]">
+            WEB
+          </span>
+          <span aria-hidden="true" className="hero-floating-word hero-floating-word-delay-2 absolute bottom-[8%] left-[0%] z-30 font-bold text-[#002FA7] sm:bottom-[17%] sm:left-[8%]">
+            VISUAL
+          </span>
         </div>
 
-        <h1
-          id="hero-title"
-          aria-label={site.name}
-          className="relative z-10 mt-0 max-w-[1200px] font-bold uppercase leading-[0.88] tracking-[-0.035em] text-[clamp(3.2rem,10vw,8.5rem)]"
-        >
-          <span aria-hidden="true" className="block">CARMEN MARÍA</span>
-          <span aria-hidden="true" className="block">PÉREZ</span>
-        </h1>
-
-        <p className="mt-8 max-w-[650px] text-balance text-lg leading-relaxed md:mt-10 md:text-[1.4rem] md:leading-snug">
+        <p className="mt-1 max-w-[620px] text-balance text-lg leading-[1.35] font-medium md:mt-4 md:text-xl">
           {copy(
             language,
             'Diseño interfaces, webs y experiencias visuales con una mirada editorial, atención al detalle y conocimiento de desarrollo web.',
@@ -55,7 +46,7 @@ export function Hero() {
           )}
         </p>
 
-        <div className="mt-9 flex flex-wrap items-center justify-center gap-3 md:mt-10">
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3 md:mt-9">
           <Link
             href="#selected-work"
             className="inline-flex min-h-12 items-center gap-3 rounded-full bg-[#002FA7] px-6 py-3 font-semibold text-white transition-colors hover:bg-[#001F79]"
