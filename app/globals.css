@@ -126,3 +126,16 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
+
+/* Editorial hero: subtle movement, with an accessible static fallback. */
+@keyframes hero-word-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -12px, 0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-floating-word {
+    animation: hero-word-float 6.5s ease-in-out infinite;
+  }
+  .hero-floating-word-delay { animation-delay: -2s; }
+  .hero-floating-word-delay-2 { animation-delay: -4s; }
+}
