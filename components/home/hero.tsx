@@ -14,28 +14,17 @@ export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-white text-[#151515]">
       <Container className="relative flex flex-col items-center pb-16 pt-6 text-center md:pb-24 md:pt-10">
-        <div className="relative isolate w-full min-h-[570px] sm:min-h-[790px] lg:min-h-[900px]">
-          <h1
-            id="hero-title"
-            className="hero-name-behind pointer-events-none absolute inset-x-0 top-[35%] z-0 mx-auto w-full font-bold uppercase text-[#151515] sm:top-[36%] lg:top-[33%]"
-          >
-            <span className="block whitespace-nowrap">CARMEN MARÍA</span>
-            <span className="block whitespace-nowrap">PÉREZ</span>
-          </h1>
-
-          <div className="hero-figure relative z-20 mx-auto w-[min(94vw,410px)] pt-3 sm:w-[min(76vw,540px)] sm:pt-4 lg:w-[min(57vw,630px)] lg:pt-5">
+        <div className="relative isolate grid min-h-[min(780px,88svh)] w-full place-items-center overflow-hidden sm:min-h-[min(900px,92svh)]">
+          <h1 id="hero-title" className="sr-only">{site.name}</h1>
+          <div className="hero-marquee pointer-events-none absolute inset-x-0 top-1/2 z-0 -translate-y-1/2 overflow-hidden text-[#002FA7]" aria-hidden="true">
+            <div className="hero-marquee-track">
+              <span className="hero-marquee-copy">CARMEN MARÍA PÉREZ · UI/UX · WEB · VISUAL · </span>
+              <span className="hero-marquee-copy">CARMEN MARÍA PÉREZ · UI/UX · WEB · VISUAL · </span>
+            </div>
+          </div>
+          <div className="relative z-10 mx-auto w-[min(90vw,570px)] sm:w-[min(79vw,640px)] lg:w-[min(57vw,660px)]">
             <Collectible />
           </div>
-
-          <span aria-hidden="true" className="hero-floating-word absolute left-[1%] top-[12%] z-30 font-bold text-[#002FA7] sm:left-[7%] sm:top-[18%]">
-            UI/UX
-          </span>
-          <span aria-hidden="true" className="hero-floating-word hero-floating-word-delay absolute right-[1%] top-[29%] z-30 font-bold text-[#002FA7] sm:right-[8%] sm:top-[27%]">
-            WEB
-          </span>
-          <span aria-hidden="true" className="hero-floating-word hero-floating-word-delay-2 absolute bottom-[8%] left-[0%] z-30 font-bold text-[#002FA7] sm:bottom-[17%] sm:left-[8%]">
-            VISUAL
-          </span>
         </div>
 
         <p className="mt-1 max-w-[620px] text-balance text-lg leading-[1.35] font-medium md:mt-4 md:text-xl">
