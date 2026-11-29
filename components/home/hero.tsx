@@ -14,16 +14,16 @@ export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-white text-[#151515]">
       <Container className="relative flex flex-col items-center pb-16 pt-6 text-center md:pb-24 md:pt-10">
-        <div className="relative isolate w-full min-h-[480px] sm:min-h-[620px] lg:min-h-[720px]">
+        <div className="relative isolate w-full min-h-[570px] sm:min-h-[790px] lg:min-h-[900px]">
           <h1
             id="hero-title"
-            className="hero-name-behind pointer-events-none absolute inset-x-0 top-[22%] z-0 mx-auto w-full font-bold uppercase text-[#151515] sm:top-[34%] lg:top-[31%]"
+            className="hero-name-behind pointer-events-none absolute inset-x-0 top-[35%] z-0 mx-auto w-full font-bold uppercase text-[#151515] sm:top-[36%] lg:top-[33%]"
           >
             <span className="block whitespace-nowrap">CARMEN MARÍA</span>
             <span className="block whitespace-nowrap">PÉREZ</span>
           </h1>
 
-          <div className="hero-figure relative z-20 mx-auto w-[min(76vw,310px)] pt-12 sm:w-[min(58vw,370px)] sm:pt-10 lg:w-[min(40vw,420px)] lg:pt-5">
+          <div className="hero-figure relative z-20 mx-auto w-[min(94vw,410px)] pt-3 sm:w-[min(76vw,540px)] sm:pt-4 lg:w-[min(57vw,630px)] lg:pt-5">
             <Collectible />
           </div>
 
