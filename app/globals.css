@@ -127,37 +127,27 @@
   text-transform: uppercase;
 }
 
-/* White editorial hero: type is deliberately compact, the collectible occupies the foreground. */
-.hero-name-behind {
-  font-size: clamp(2.8rem, 11vw, 9.5rem);
-  line-height: 0.82;
-  letter-spacing: -0.065em;
-  -webkit-text-stroke: 0.8px currentColor;
-  text-wrap: nowrap;
-}
-.hero-floating-word {
+/* One kinetic type layer behind the central collectible. */
+.hero-marquee-track {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
   font-family: var(--font-display), sans-serif;
-  font-size: clamp(1.55rem, 4vw, 4.25rem);
-  letter-spacing: -0.065em;
+  font-size: clamp(4.5rem, 13vw, 11rem);
+  font-weight: 700;
+  letter-spacing: -0.055em;
   line-height: 1;
-  -webkit-text-stroke: 0.55px currentColor;
-  will-change: auto;
 }
-@keyframes hero-word-float {
-  0%, 100% { transform: translate3d(0, 0, 0) rotate(-3deg); }
-  35% { transform: translate3d(8px, -15px, 0) rotate(2deg); }
-  70% { transform: translate3d(-4px, 7px, 0) rotate(-1deg); }
+.hero-marquee-copy {
+  flex: none;
+  padding-right: 0.35em;
+}
+@keyframes hero-marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-floating-word {
-    animation: hero-word-float 6s ease-in-out infinite;
-  }
-  .hero-floating-word-delay { animation-delay: -2s; animation-duration: 7s; }
-  .hero-floating-word-delay-2 { animation-delay: -4s; animation-duration: 5.5s; }
-}
-@media (max-width: 640px) {
-  .hero-name-behind {
-    font-size: clamp(2.65rem, 10.1vw, 4.4rem);
-    letter-spacing: -0.07em;
+  .hero-marquee-track {
+    animation: hero-marquee-scroll 19s linear infinite;
   }
 }
