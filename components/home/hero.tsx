@@ -27,7 +27,10 @@ export function Hero() {
           </div>
         </div>
 
-        <p className="mt-1 max-w-[620px] text-balance text-lg leading-[1.35] font-medium md:mt-4 md:text-xl">
+        <h2 className="mt-4 text-balance text-3xl font-semibold tracking-tight md:mt-6 md:text-5xl">
+          {copy(language, 'Hola, soy Carmen María', "Hi, I’m Carmen María")}
+        </h2>
+        <p className="mt-3 max-w-[620px] text-balance text-lg leading-[1.35] font-medium md:mt-5 md:text-xl">
           {copy(
             language,
             'Diseño interfaces, webs y experiencias visuales con una mirada editorial, atención al detalle y conocimiento de desarrollo web.',
