@@ -9,7 +9,6 @@ import { useLanguage } from '@/components/language-provider'
 import { copy, type Language } from '@/lib/i18n'
 import { navigation, site } from '@/lib/site'
 import { cn } from '@/lib/utils'
-import { Container } from './container'
 
 export function SiteHeader() {
   const pathname = usePathname()
@@ -41,7 +40,7 @@ export function SiteHeader() {
 
   return (
     <header ref={header} className="sticky top-0 z-50 border-b border-line bg-background/95 text-foreground backdrop-blur-md">
-      <Container className="flex h-[4.25rem] items-center justify-between gap-5 md:h-[4.75rem]">
+      <div className="mx-auto flex h-[4.25rem] w-full items-center justify-between gap-5 px-5 sm:px-7 md:h-[4.75rem] lg:px-10 2xl:px-14">
         <Link
           href="/"
           onClick={() => setOpen(false)}
@@ -59,7 +58,7 @@ export function SiteHeader() {
         </Link>
 
         <nav aria-label={language === 'en' ? 'Primary navigation' : 'Navegación principal'} className="ml-auto hidden md:block">
-          <ul className="flex items-center gap-6 lg:gap-9">
+          <ul className="flex items-center gap-7 xl:gap-10">
             {navigation.map((item, index) => (
               <li key={item.href}>
                 <Link
@@ -77,7 +76,7 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <div className="flex shrink-0 items-center gap-3 md:ml-5 md:gap-5">
+        <div className="flex shrink-0 items-center gap-3 md:ml-8 md:gap-5">
           <div role="group" aria-label={language === 'en' ? 'Language' : 'Idioma'} className="relative grid h-11 w-[104px] grid-cols-2 items-center rounded-full border border-line bg-secondary p-1">
             <span
               aria-hidden="true"
@@ -112,7 +111,7 @@ export function SiteHeader() {
             {open ? <X aria-hidden="true" size={20} /> : <Menu aria-hidden="true" size={20} />}
           </button>
         </div>
-      </Container>
+      </div>
 
       {open && (
         <nav
