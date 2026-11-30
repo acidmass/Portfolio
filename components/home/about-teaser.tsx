@@ -31,7 +31,7 @@ export function AboutTeaser() {
             </p>
             <div className="md:col-span-3 md:self-end md:text-right">
               <Link href="/about" className="inline-flex items-center gap-3 rounded-full border border-foreground/20 px-5 py-3 text-sm font-semibold transition-colors hover:bg-foreground hover:text-background">
-                {copy(language, 'Ver mi experiencia', 'View my experience')} <span aria-hidden>↗</span>
+                {copy(language, 'Ver mi experiencia', 'View my experience')}
               </Link>
             </div>
           </div>
