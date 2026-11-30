@@ -27,7 +27,7 @@ export function FinalCta() {
             {copy(language, 'Hablemos', "Let's talk")} ↗
           </Link>
         </div>
-        <ContactLinks className="md:col-span-4 md:col-start-9 md:self-end" />
+        <ContactLinks className="md:col-span-4 md:col-start-9 md:self-end [&_.text-muted-foreground]:text-white/70 [&_li]:border-white/25" />
       </Container>
     </section>
   )
