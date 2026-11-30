@@ -1,37 +1,51 @@
 'use client'
 
 import Link from 'next/link'
+import { ArrowUpRight } from 'lucide-react'
 import { useLanguage } from '@/components/language-provider'
 import { copy } from '@/lib/i18n'
-import { Container, Eyebrow } from '../container'
+import { Container } from '../container'
 
 export function AboutTeaser() {
   const { language } = useLanguage()
 
   return (
-    <section aria-labelledby="about-title" className="bg-[#171717] text-white">
-      <Container className="grid gap-8 py-16 md:grid-cols-12 md:gap-8 md:py-24">
-        <Eyebrow className="md:col-span-3">
-          {copy(language, 'Sobre mí', 'About me')}
-        </Eyebrow>
-        <div className="md:col-span-8 md:col-start-5">
+    <section aria-labelledby="about-title" className="border-t border-[#e7e7e7] bg-[#fafafa] text-[#171717]">
+      <Container className="grid gap-y-10 py-24 md:grid-cols-12 md:gap-x-8 md:py-36 lg:py-44">
+        <p className="eyebrow text-[#002FA7] md:col-span-3">
+          {copy(language, 'Una forma de mirar', 'A way of seeing')}
+        </p>
+
+        <div className="md:col-span-9">
           <h2
             id="about-title"
-            className="text-balance text-3xl font-semibold leading-tight md:text-6xl"
+            className="max-w-[920px] text-balance text-4xl font-medium leading-[1.07] tracking-tight sm:text-5xl md:text-6xl lg:text-7xl"
           >
-            {copy(language, 'Del diseño a una tienda en WordPress.', 'From design to a WordPress shop.')}
+            {copy(
+              language,
+              'Del arte a las interfaces. Del concepto a la web.',
+              'From art to interfaces. From concept to the web.'
+            )}
           </h2>
-          <div className="mt-10 grid gap-8 md:mt-14 md:grid-cols-8">
-            <p className="leading-relaxed text-white/75 md:col-span-5">
+          <div className="mt-12 grid gap-8 border-t border-[#dcdcdc] pt-9 md:mt-16 md:grid-cols-9 md:gap-10">
+            <p className="max-w-xl text-lg leading-relaxed text-[#454545] md:col-span-6 md:text-xl">
               {copy(
                 language,
-                'En Caza desde Casa maqueté páginas con Elementor, adapté la tienda WooCommerce a móvil y desarrollé interacciones con CSS y JavaScript.',
-                'At Caza desde Casa, I built pages in Elementor, adapted the WooCommerce shop for mobile and developed interactions with CSS and JavaScript.',
+                'Mi formación en Historia del Arte y Gráfica Interactiva me ha enseñado a observar, organizar y comunicar. Hoy aplico esa mirada al diseño de interfaces, experiencias web e identidades visuales.',
+                'My background in Art History and Interactive Graphic Design taught me to observe, structure and communicate. Today I bring that perspective to interfaces, web experiences and visual identities.'
               )}
             </p>
-            <div className="md:col-span-3 md:self-end md:text-right">
-              <Link href="/about" className="inline-flex items-center gap-3 rounded-full border border-white/35 px-5 py-3 text-sm font-semibold transition-colors hover:bg-white hover:text-[#171717]">
-                {copy(language, 'Ver mi experiencia', 'View my experience')} <span aria-hidden>↗</span>
+            <div className="flex flex-col items-start justify-between gap-8 md:col-span-3">
+              <p className="text-sm leading-relaxed text-[#666]">
+                {copy(
+                  language,
+                  'Diseño visual, experiencia de usuario y desarrollo web.',
+                  'Visual design, user experience and web development.'
+                )}
+              </p>
+              <Link href="/about" className="group inline-flex min-h-11 items-center gap-2 border-b border-[#171717] pb-1 text-sm font-semibold transition-colors hover:border-[#002FA7] hover:text-[#002FA7]">
+                {copy(language, 'Conóceme mejor', 'Get to know me')}
+                <ArrowUpRight aria-hidden="true" size={17} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
             </div>
           </div>
