@@ -22,7 +22,7 @@ export function Hero() {
               <span className="hero-marquee-copy">CARMEN MARÍA PÉREZ · UI/UX · WEB · VISUAL · </span>
             </div>
           </div>
-          <div className="relative z-10 mx-auto w-[min(90vw,570px)] sm:w-[min(79vw,640px)] lg:w-[min(57vw,660px)]">
+          <div className="relative z-10 mx-auto w-[min(92vw,63svh,660px)]">
             <Collectible />
           </div>
         </div>
