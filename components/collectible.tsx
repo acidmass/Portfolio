@@ -52,7 +52,7 @@ export function Collectible() {
   }
 
   return (
-    <div className="relative mx-auto aspect-[768/1059] w-full max-w-none drop-shadow-[0_20px_20px_rgba(30,30,30,0.12)]">
+    <div className="relative mx-auto aspect-[768/1059] w-full max-w-none mix-blend-multiply drop-shadow-[0_20px_20px_rgba(30,30,30,0.12)]">
       <img src={artwork} alt={english ? 'Carmen’s collectible figure with design tools and Rodolfo' : 'Figura coleccionable de Carmen con portátil, móvil, muestras de color, cuaderno y Rodolfo'} className={ready ? 'hidden' : 'size-full object-contain'} />
       <canvas ref={canvas} role="img" aria-label={english ? '3D figure. Use the arrow keys to turn it.' : 'Figura en 3D. Usa las flechas para girarla.'}
         tabIndex={ready ? 0 : -1}
