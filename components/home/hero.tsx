@@ -40,7 +40,6 @@ export function Hero() {
             className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#002FA7] px-6 py-3 font-semibold text-white transition-colors hover:bg-[#001F79]"
           >
             {copy(language, 'Ver proyectos', 'Explore projects')}
-            <ArrowDownRight aria-hidden="true" size={18} />
           </Link>
           {site.cv.available && (
             <a
@@ -49,7 +48,6 @@ export function Hero() {
               className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#151515] px-6 py-3 font-semibold text-[#151515] transition-colors hover:border-[#002FA7] hover:text-[#002FA7]"
             >
               {copy(language, 'Descargar CV', 'Download CV')}
-              <Download aria-hidden="true" size={18} />
             </a>
           )}
         </div>
