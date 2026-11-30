@@ -24,7 +24,7 @@ export function FinalCta() {
             href="/contact"
             className="mt-10 inline-flex items-center gap-3 rounded-full bg-foreground px-6 py-3 text-2xl font-semibold text-background transition-transform hover:-translate-y-1 md:text-3xl"
           >
-            {copy(language, 'Hablemos', "Let's talk")}
+            {copy(language, 'Hablemos', "Let's talk")} ↗
           </Link>
         </div>
         <ContactLinks className="md:col-span-4 md:col-start-9 md:self-end" />
