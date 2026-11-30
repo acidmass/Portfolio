@@ -13,15 +13,15 @@ export const metadata = pageMetadata('/work', 'Proyectos de UI/UX, web y diseño
 export default function WorkPage() {
   return (
     <>
-      <section className="bg-brand">
+      <section className="bg-[#171717] text-white">
         <Container className="pb-20 pt-10 md:pb-28 md:pt-14">
-          <div className="eyebrow flex items-center justify-between pb-4 text-foreground/60">
+          <div className="eyebrow flex items-center justify-between pb-4 text-white/60">
             <span><LocalizedText es="Índice de proyectos" en="Project index" /></span>
           </div>
           <h1 className="mt-14 text-6xl font-bold leading-[0.86] sm:text-7xl md:mt-20 md:text-9xl xl:text-[10rem]">
             <LocalizedText es="Proyectos" en="Work" />
           </h1>
-          <p className="mt-8 max-w-lg text-lg leading-relaxed text-foreground/75">
+          <p className="mt-8 max-w-lg text-lg leading-relaxed text-white/75">
             <LocalizedText es="Ideas que toman forma en marcas, productos digitales y experiencias web." en="Ideas brought to life through brands, digital products and web experiences." />
           </p>
         </Container>
