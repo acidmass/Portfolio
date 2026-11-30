@@ -33,7 +33,7 @@ export function SelectedWork() {
                   <div className={first ? 'mt-4 md:mt-0' : 'mt-4'}>
                     <p className="text-sm text-muted-foreground">{project.categories.join(' · ')}</p>
                     <h3 className={`mt-2 font-semibold leading-tight tracking-tight ${first ? 'text-3xl md:text-5xl' : 'text-2xl md:text-3xl'}`}>
-                      {project.title} <ArrowUpRight aria-hidden className="inline size-[0.65em] align-baseline text-brand-ink" />
+                      {project.title} <ArrowUpRight aria-hidden className="inline size-[0.65em] align-baseline text-[#002FA7]" />
                     </h3>
                     <p className="mt-3 max-w-md leading-relaxed text-muted-foreground">{project.description}</p>
                   </div>
