@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { ArrowDownRight, Download } from 'lucide-react'
 import { Collectible } from '@/components/collectible'
 import { Container } from '@/components/container'
 import { useLanguage } from '@/components/language-provider'
@@ -37,17 +38,19 @@ export function Hero() {
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3 md:mt-9">
           <Link
             href="#selected-work"
-            className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#002FA7] px-6 py-3 font-semibold text-white transition-colors hover:bg-[#001F79]"
+            className="inline-flex min-h-12 items-center gap-3 rounded-full bg-[#002FA7] px-6 py-3 font-semibold text-white transition-colors hover:bg-[#001F79]"
           >
             {copy(language, 'Ver proyectos', 'Explore projects')}
+            <ArrowDownRight aria-hidden="true" size={18} />
           </Link>
           {site.cv.available && (
             <a
               href={site.cv.href}
               download
-              className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#151515] px-6 py-3 font-semibold text-[#151515] transition-colors hover:border-[#002FA7] hover:text-[#002FA7]"
+              className="inline-flex min-h-12 items-center gap-3 rounded-full border border-[#151515] px-6 py-3 font-semibold text-[#151515] transition-colors hover:border-[#002FA7] hover:text-[#002FA7]"
             >
               {copy(language, 'Descargar CV', 'Download CV')}
+              <Download aria-hidden="true" size={18} />
             </a>
           )}
         </div>
