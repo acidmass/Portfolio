@@ -24,12 +24,12 @@ export function WhatIDo() {
 
   const metrics = [
     {
-      value: projects.length.toString().padStart(2, '0'),
+      value: String(projects.length),
       es: 'Proyectos publicados',
       en: 'Published projects',
     },
     {
-      value: about.experience.length.toString().padStart(2, '0'),
+      value: String(about.experience.length),
       es: 'Experiencias de diseño',
       en: 'Design work experiences',
     },
@@ -45,7 +45,7 @@ export function WhatIDo() {
         <div className="mt-10 grid gap-8 border-y border-[#151515]/20 py-8 sm:grid-cols-2 md:mt-14 md:py-10">
           {metrics.map((metric) => (
             <div key={metric.es} className="flex items-end gap-4">
-              <strong className="font-[family-name:var(--font-display)] text-[clamp(4rem,9vw,7.5rem)] font-bold leading-[0.8] tracking-[-0.045em] text-[#002FA7] tabular-nums">
+              <strong style={{ fontFamily: "var(--font-display), sans-serif" }} className="text-[clamp(4rem,9vw,7.5rem)] font-bold leading-[0.8] tracking-[-0.045em] text-[#002FA7] tabular-nums">
                 {metric.value}
               </strong>
               <p className="max-w-[13ch] pb-1 text-sm font-medium leading-tight md:text-base">
