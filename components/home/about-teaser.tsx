@@ -9,7 +9,7 @@ export function AboutTeaser() {
   const { language } = useLanguage()
 
   return (
-    <section aria-labelledby="about-title" className="bg-brand">
+    <section aria-labelledby="about-title" className="bg-[#171717] text-white">
       <Container className="grid gap-8 py-16 md:grid-cols-12 md:gap-8 md:py-24">
         <Eyebrow className="md:col-span-3">
           {copy(language, 'Sobre mí', 'About me')}
@@ -22,7 +22,7 @@ export function AboutTeaser() {
             {copy(language, 'Del diseño a una tienda en WordPress.', 'From design to a WordPress shop.')}
           </h2>
           <div className="mt-10 grid gap-8 md:mt-14 md:grid-cols-8">
-            <p className="leading-relaxed text-foreground/75 md:col-span-5">
+            <p className="leading-relaxed text-white/75 md:col-span-5">
               {copy(
                 language,
                 'En Caza desde Casa maqueté páginas con Elementor, adapté la tienda WooCommerce a móvil y desarrollé interacciones con CSS y JavaScript.',
@@ -30,7 +30,7 @@ export function AboutTeaser() {
               )}
             </p>
             <div className="md:col-span-3 md:self-end md:text-right">
-              <Link href="/about" className="inline-flex items-center gap-3 rounded-full border border-foreground/20 px-5 py-3 text-sm font-semibold transition-colors hover:bg-foreground hover:text-background">
+              <Link href="/about" className="inline-flex items-center gap-3 rounded-full border border-white/35 px-5 py-3 text-sm font-semibold transition-colors hover:bg-white hover:text-[#171717]">
                 {copy(language, 'Ver mi experiencia', 'View my experience')} <span aria-hidden>↗</span>
               </Link>
             </div>
