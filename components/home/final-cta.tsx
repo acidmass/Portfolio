@@ -1,33 +1,47 @@
 'use client'
 
 import Link from 'next/link'
+import { ArrowUpRight } from 'lucide-react'
 import { useLanguage } from '@/components/language-provider'
 import { copy } from '@/lib/i18n'
-import { Container, Eyebrow } from '../container'
-import { ContactLinks } from '../contact-links'
+import { site } from '@/lib/site'
+import { Container } from '../container'
 
 export function FinalCta() {
   const { language } = useLanguage()
 
   return (
-    <section aria-labelledby="cta-title" className="bg-[#171717] text-white">
-      <Container className="grid grid-cols-1 gap-12 py-28 md:grid-cols-12 md:gap-8 md:py-40">
-        <div className="md:col-span-7">
-          <Eyebrow>{copy(language, 'Contacto', 'Contact')}</Eyebrow>
+    <section aria-labelledby="cta-title" className="border-t border-[#e7e7e7] bg-white text-[#171717]">
+      <Container className="grid gap-y-10 py-24 md:grid-cols-12 md:gap-x-8 md:py-36 lg:py-44">
+        <p className="eyebrow text-[#002FA7] md:col-span-3">
+          {copy(language, 'Sigamos en contacto', 'Let’s connect')}
+        </p>
+        <div className="md:col-span-9">
           <h2
             id="cta-title"
-            className="mt-6 text-balance text-5xl font-medium leading-none md:text-7xl"
+            className="max-w-[950px] text-balance text-5xl font-medium leading-[1.05] tracking-tight md:text-7xl lg:text-8xl"
           >
-            {copy(language, '¿Buscas una diseñadora para tu equipo?', 'Looking for a designer to join your team?')}
+            {copy(language, '¿Hablamos de lo que viene?', 'Shall we talk about what’s next?')}
           </h2>
-          <Link
-            href="/contact"
-            className="mt-10 inline-flex items-center gap-3 rounded-full bg-white px-6 py-3 text-2xl font-semibold text-[#171717] transition-transform hover:-translate-y-1 md:text-3xl"
-          >
-            {copy(language, 'Hablemos', "Let's talk")} ↗
-          </Link>
+          <div className="mt-12 flex flex-col gap-8 border-t border-[#dcdcdc] pt-9 sm:flex-row sm:items-end sm:justify-between md:mt-16">
+            <div className="max-w-md">
+              <p className="text-lg leading-relaxed text-[#555]">
+                {copy(
+                  language,
+                  'Estoy abierta a oportunidades junior en diseño digital, diseño web y proyectos visuales.',
+                  'I’m open to junior opportunities in digital design, web design and visual projects.'
+                )}
+              </p>
+              <a href={`mailto:${site.email}`} className="mt-5 inline-block break-all text-base font-medium underline decoration-[#002FA7] underline-offset-4 hover:text-[#002FA7]">
+                {site.email}
+              </a>
+            </div>
+            <Link href="/contact" className="group inline-flex min-h-12 items-center gap-3 self-start rounded-full bg-[#002FA7] px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-[#001f79] sm:self-auto">
+              {copy(language, 'Contactar', 'Get in touch')}
+              <ArrowUpRight aria-hidden="true" size={18} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
+          </div>
         </div>
-        <ContactLinks className="md:col-span-4 md:col-start-9 md:self-end [&_.text-muted-foreground]:text-white/70 [&_li]:border-white/25" />
       </Container>
     </section>
   )
