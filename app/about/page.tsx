@@ -1,48 +1,46 @@
-import { pageMetadata } from '@/lib/page-metadata'
 import Link from 'next/link'
+import { ArrowUpRight } from 'lucide-react'
+import { pageMetadata } from '@/lib/page-metadata'
 import { ContactLinks } from '@/components/contact-links'
 import { Container } from '@/components/container'
 import { ProjectImage } from '@/components/project-image'
-import { Section } from '@/components/project/project-sections'
 import { LocalizedText } from '@/components/localized-text'
 import { about, capabilities, site } from '@/lib/site'
 import { projects } from '@/lib/projects'
 import { capabilityTranslations } from '@/lib/i18n'
 
-
 export const metadata = pageMetadata('/about', 'Sobre mí', 'Experiencia de Carmen María Pérez en diseño y desarrollo web, diseño gráfico y formación en Historia del Arte y Gráfica Interactiva.')
 
 export default function AboutPage() {
   const featuredProject = projects.find((project) => project.slug === 'murcia-pedalea')
+
   return (
     <>
-      <section className="bg-brand">
-        <Container className="pb-20 pt-10 md:pb-28 md:pt-14">
-          <div className="eyebrow flex items-center justify-between gap-4 pb-4 text-foreground/60">
-            <span><LocalizedText es="Sobre mí" en="About" /></span>
-            <span><LocalizedText es={site.location} en="Murcia · Spain" /></span>
+      <section aria-labelledby="about-page-title" className="bg-white text-[#171717]">
+        <Container className="pb-24 pt-12 md:pb-36 md:pt-20">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <p className="eyebrow text-[#002FA7]"><LocalizedText es="Un poco sobre mí" en="A little about me" /></p>
+            <p className="text-sm text-[#666]"><LocalizedText es={site.location} en="Murcia · Spain" /></p>
           </div>
-          <h1 className="mt-14 text-6xl font-bold leading-[0.86] sm:text-7xl md:mt-20 md:text-9xl xl:text-[10rem]">
-            <LocalizedText es="Sobre mí" en="About me" />
+          <h1 id="about-page-title" className="mt-14 max-w-[1100px] text-balance text-5xl font-medium leading-[1.05] tracking-tight sm:text-6xl md:mt-20 md:text-8xl">
+            <LocalizedText es="Diseñar es mi forma de conectar ideas, imágenes y personas." en="Design is how I connect ideas, images and people." />
           </h1>
-          <div className="mt-12 grid gap-10 md:mt-16 md:grid-cols-12 md:gap-8">
-            <ProjectImage
-              media={{ src: about.photo, alt: `Fotografía profesional de ${site.name}` }}
-              aspect="aspect-[4/5]" sizes="(min-width: 768px) 40vw, 100vw"
-              priority className="md:col-span-5"
-            />
-            <div className="md:col-span-6 md:col-start-7 md:self-center">
-              <p className="text-balance text-2xl font-semibold leading-snug lg:text-3xl">
+          <div className="mt-16 grid gap-12 border-t border-[#dedede] pt-10 md:mt-24 md:grid-cols-12 md:gap-10">
+            <div className="md:col-span-5 lg:col-span-4">
+              <ProjectImage media={{ src: about.photo, alt: `Fotografía profesional de ${site.name}` }} aspect="aspect-[4/5]" sizes="(min-width: 768px) 36vw, 100vw" priority />
+            </div>
+            <div className="md:col-span-7 md:col-start-7 md:self-center">
+              <p className="text-balance text-2xl font-medium leading-snug md:text-3xl lg:text-4xl">
                 <LocalizedText es={about.intro} en={about.introEn} />
               </p>
-              <p className="mt-6 text-lg leading-relaxed text-foreground/80">
+              <p className="mt-8 max-w-2xl text-lg leading-relaxed text-[#555]">
                 <LocalizedText es={about.approach} en={about.approachEn} />
               </p>
-              <p className="mt-5 text-lg leading-relaxed text-foreground/80">
+              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-[#555]">
                 <LocalizedText es={about.goal} en={about.goalEn} />
               </p>
-              <p className="mt-8 inline-flex items-center gap-2.5 rounded-full bg-citrus px-4 py-2 text-sm font-medium">
-                <span aria-hidden className="size-2 rounded-full bg-foreground" />
+              <p className="mt-10 inline-flex items-center gap-2 text-sm font-medium text-[#002FA7]">
+                <span aria-hidden="true" className="size-2 rounded-full bg-[#002FA7]" />
                 <LocalizedText es={site.availability} en="Available for junior opportunities" />
               </p>
             </div>
@@ -50,85 +48,118 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      <Section number="01" title="Experiencia">
-        <ul className="divide-y divide-line">
-          {about.experience.map((item) => (
-            <li key={item.title} className="py-8 first:pt-0">
-              <h3 className="text-2xl font-semibold md:text-3xl">
-                <LocalizedText es={item.title} en={item.titleEn} />
-              </h3>
-              <p className="mt-3 text-sm font-medium text-muted-foreground">{item.detail}</p>
-              <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-                <LocalizedText es={item.description} en={item.descriptionEn} />
-              </p>
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {item.skills.map(skill => <li key={skill} className="rounded-full bg-secondary px-3 py-1 text-sm"><LocalizedText es={skill} en={capabilityTranslations[skill] ?? skill} /></li>)}
-              </ul>
-            </li>
-          ))}
-        </ul>
-      </Section>
+      <section aria-labelledby="experience-title" className="border-t border-[#e4e4e4] bg-[#fafafa]">
+        <Container className="grid gap-10 py-24 md:grid-cols-12 md:gap-8 md:py-36">
+          <div className="md:col-span-3">
+            <h2 id="experience-title" className="eyebrow text-[#002FA7]"><LocalizedText es="Experiencia" en="Experience" /></h2>
+          </div>
+          <div className="md:col-span-9">
+            <p className="max-w-3xl text-balance text-3xl font-medium leading-tight md:text-5xl">
+              <LocalizedText es="Del criterio visual a la implementación." en="From visual thinking to implementation." />
+            </p>
+            <ul className="mt-12 divide-y divide-[#dedede] md:mt-16">
+              {about.experience.map((item) => (
+                <li key={item.title} className="grid gap-4 py-9 first:pt-0 md:grid-cols-9 md:gap-8">
+                  <div className="md:col-span-4">
+                    <h3 className="text-xl font-medium leading-snug md:text-2xl"><LocalizedText es={item.title} en={item.titleEn} /></h3>
+                    <p className="mt-3 text-sm text-[#666]">{item.detail}</p>
+                  </div>
+                  <div className="md:col-span-5">
+                    <p className="leading-relaxed text-[#555]"><LocalizedText es={item.description} en={item.descriptionEn} /></p>
+                    <p className="mt-4 text-sm text-[#777]">
+                      {item.skills.map((skill, i) => <span key={skill}>{i > 0 ? ' · ' : ''}<LocalizedText es={skill} en={capabilityTranslations[skill] ?? skill} /></span>)}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Container>
+      </section>
 
-      <Section number="02" title="Formación">
-        <ul className="divide-y divide-line">
-          {about.education.map((item) => (
-            <li key={item.title} className="py-6 first:pt-0">
-              <h3 className="max-w-3xl text-xl font-medium leading-snug md:text-2xl">
-                <LocalizedText es={item.title} en={item.titleEn} />
-              </h3>
-              <p className="mt-3 text-sm text-muted-foreground">
-                <LocalizedText es={item.detail} en={item.detailEn} />
-              </p>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-8 text-muted-foreground">
-          <LocalizedText es={about.languages} en={about.languagesEn} />
-        </p>
-      </Section>
+      <section aria-labelledby="education-title" className="border-t border-[#e4e4e4] bg-white">
+        <Container className="grid gap-10 py-24 md:grid-cols-12 md:gap-8 md:py-36">
+          <div className="md:col-span-3">
+            <h2 id="education-title" className="eyebrow text-[#002FA7]"><LocalizedText es="Formación" en="Education" /></h2>
+          </div>
+          <div className="md:col-span-9">
+            <p className="max-w-3xl text-balance text-3xl font-medium leading-tight md:text-5xl">
+              <LocalizedText es="Una base entre el arte, la investigación y el diseño digital." en="A foundation across art, research and digital design." />
+            </p>
+            <ul className="mt-12 divide-y divide-[#dedede] md:mt-16">
+              {about.education.map((item) => (
+                <li key={item.title} className="grid gap-3 py-7 first:pt-0 md:grid-cols-9 md:gap-8">
+                  <h3 className="text-lg font-medium leading-snug md:col-span-6 md:text-xl">
+                    <LocalizedText es={item.title} en={item.titleEn} />
+                  </h3>
+                  <p className="text-sm text-[#666] md:col-span-3 md:text-right"><LocalizedText es={item.detail} en={item.detailEn} /></p>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-8 text-sm text-[#666]"><LocalizedText es={about.languages} en={about.languagesEn} /></p>
+          </div>
+        </Container>
+      </section>
 
-      <Section number="03" title="Áreas de diseño">
-        <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2">
-          {capabilities.map((group) => (
-            <div key={group.title}>
-              <h3 className="text-2xl font-medium">{group.title}</h3>
-              <ul className="mt-4 space-y-2 text-muted-foreground">
-                {group.items.map((item) => (
-                  <li key={item}><LocalizedText es={item} en={capabilityTranslations[item] ?? item} /></li>
-                ))}
-              </ul>
+      <section aria-labelledby="practice-title" className="border-t border-[#e4e4e4] bg-[#fafafa]">
+        <Container className="grid gap-10 py-24 md:grid-cols-12 md:gap-8 md:py-36">
+          <div className="md:col-span-3">
+            <h2 id="practice-title" className="eyebrow text-[#002FA7]"><LocalizedText es="Lo que hago" en="What I do" /></h2>
+          </div>
+          <div className="md:col-span-9">
+            <div className="grid gap-x-12 gap-y-12 sm:grid-cols-2">
+              {capabilities.map((group) => (
+                <div key={group.title} className="border-t border-[#dcdcdc] pt-6">
+                  <h3 className="text-2xl font-medium md:text-3xl">{group.title}</h3>
+                  <p className="mt-5 max-w-sm leading-relaxed text-[#555]">
+                    {group.items.map((item, index) => <span key={item}>{index > 0 ? ' · ' : ''}<LocalizedText es={item} en={capabilityTranslations[item] ?? item} /></span>)}
+                  </p>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
-      </Section>
-
-      <Section number="04" title="Herramientas">
-        <ul className="flex flex-wrap gap-3">
-          {about.tools.map((tool) => (
-            <li key={tool} className="rounded-full border border-line px-5 py-3">{tool}</li>
-          ))}
-        </ul>
-      </Section>
-
-      {featuredProject && (
-        <Section number="05" title="Proyecto destacado">
-          <div className="grid gap-8 lg:grid-cols-2">
-            <Link href={`/projects/${featuredProject.slug}`} className="group block">
-              <ProjectImage media={featuredProject.cover} aspect="aspect-[4/3]" sizes="(min-width: 1024px) 40vw, 100vw" interactive />
-            </Link>
-            <div className="self-center">
-              <h3 className="text-3xl font-semibold md:text-4xl">{featuredProject.title}</h3>
-              <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-                <LocalizedText es={featuredProject.description ?? ''} en={featuredProject.en?.description ?? ''} />
-              </p>
-              <Link href={`/projects/${featuredProject.slug}`} className="mt-6 inline-flex rounded-full bg-brand px-5 py-3 font-semibold">
-                <LocalizedText es="Ver proyecto" en="View project" />
-              </Link>
+            <div className="mt-16 border-t border-[#dcdcdc] pt-8 md:mt-20">
+              <h3 className="eyebrow text-[#777]"><LocalizedText es="Herramientas" en="Tools" /></h3>
+              <p className="mt-5 max-w-3xl text-base leading-loose text-[#555]">{about.tools.join(' · ')}</p>
             </div>
           </div>
-        </Section>
+        </Container>
+      </section>
+
+      {featuredProject && (
+        <section aria-labelledby="featured-about-title" className="border-t border-[#e4e4e4] bg-white">
+          <Container className="grid gap-10 py-24 md:grid-cols-12 md:gap-8 md:py-36">
+            <div className="md:col-span-3">
+              <h2 id="featured-about-title" className="eyebrow text-[#002FA7]"><LocalizedText es="En práctica" en="In practice" /></h2>
+            </div>
+            <div className="md:col-span-9">
+              <Link href={`/projects/${featuredProject.slug}`} className="group grid gap-8 md:grid-cols-2 md:items-center md:gap-10">
+                <ProjectImage media={featuredProject.cover} aspect="aspect-[4/3]" sizes="(min-width: 768px) 36vw, 100vw" interactive />
+                <div>
+                  <h3 className="text-3xl font-medium leading-tight md:text-4xl">{featuredProject.title}</h3>
+                  <p className="mt-5 leading-relaxed text-[#555]"><LocalizedText es={featuredProject.description ?? ''} en={featuredProject.en?.description ?? ''} /></p>
+                  <span className="mt-8 inline-flex items-center gap-2 border-b border-[#171717] pb-1 text-sm font-medium transition-colors group-hover:border-[#002FA7] group-hover:text-[#002FA7]">
+                    <LocalizedText es="Explorar proyecto" en="Explore project" /> <ArrowUpRight aria-hidden="true" size={16} />
+                  </span>
+                </div>
+              </Link>
+            </div>
+          </Container>
+        </section>
       )}
-      <Section number="06" title="CV y contacto"><ContactLinks className="max-w-2xl" /></Section>
+
+      <section aria-labelledby="about-contact-title" className="border-t border-[#e4e4e4] bg-white">
+        <Container className="grid gap-10 py-24 md:grid-cols-12 md:gap-8 md:py-36">
+          <div className="md:col-span-3">
+            <h2 id="about-contact-title" className="eyebrow text-[#002FA7]"><LocalizedText es="Seguimos hablando" en="Keep in touch" /></h2>
+          </div>
+          <div className="md:col-span-9">
+            <p className="mb-10 max-w-3xl text-balance text-3xl font-medium leading-tight md:mb-14 md:text-5xl">
+              <LocalizedText es="Si mi forma de trabajar encaja con tu equipo, me encantará conocerte." en="If my approach fits your team, I’d love to connect." />
+            </p>
+            <ContactLinks className="max-w-3xl" />
+          </div>
+        </Container>
+      </section>
     </>
   )
 }
