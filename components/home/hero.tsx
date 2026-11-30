@@ -14,9 +14,9 @@ export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-white text-[#151515]">
       <Container className="relative flex flex-col items-center pb-16 pt-6 text-center md:pb-24 md:pt-10">
-        <div className="relative isolate grid min-h-[min(780px,88svh)] w-full place-items-center overflow-hidden sm:min-h-[min(900px,92svh)]">
+        <div className="relative isolate grid min-h-[min(780px,88svh)] w-full place-items-center overflow-visible sm:min-h-[min(900px,92svh)]">
           <h1 id="hero-title" className="sr-only">{site.name}</h1>
-          <div className="hero-marquee pointer-events-none absolute inset-x-0 top-1/2 z-0 -translate-y-1/2 overflow-hidden text-[#002FA7]" aria-hidden="true">
+          <div className="hero-marquee pointer-events-none absolute left-1/2 top-1/2 z-0 w-screen max-w-none -translate-x-1/2 -translate-y-1/2 overflow-hidden text-[#002FA7]" aria-hidden="true">
             <div className="hero-marquee-track">
               <span className="hero-marquee-copy">CARMEN MARÍA PÉREZ · UI/UX · WEB · VISUAL · </span>
               <span className="hero-marquee-copy">CARMEN MARÍA PÉREZ · UI/UX · WEB · VISUAL · </span>
