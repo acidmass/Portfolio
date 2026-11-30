@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { ArrowDownRight, Download } from 'lucide-react'
-import { Collectible } from '@/components/collectible'
+import { AssemblyIntro } from '@/components/home/assembly-intro'
 import { Container } from '@/components/container'
 import { useLanguage } from '@/components/language-provider'
 import { copy } from '@/lib/i18n'
@@ -23,7 +23,7 @@ export function Hero() {
             </div>
           </div>
           <div className="relative z-10 mx-auto w-[min(98vw,620px)] sm:w-[min(88vw,740px)] lg:w-[min(75vw,820px)] xl:w-[min(69vw,870px)]">
-            <Collectible />
+            <AssemblyIntro />
           </div>
           <span className="pointer-events-none absolute bottom-4 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap text-[10px] font-medium uppercase tracking-[0.18em] text-[#555] sm:bottom-7" aria-hidden="true">
             {copy(language, 'Desliza para explorar', 'Drag to explore')}
