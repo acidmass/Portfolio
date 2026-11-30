@@ -151,3 +151,18 @@
     animation: hero-marquee-scroll 19s linear infinite;
   }
 }
+
+/* A transparent, oversized collectible with subtle editorial motion. */
+@keyframes collectible-hover {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -13px, 0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .collectible-float {
+    animation: collectible-hover 5.8s ease-in-out infinite;
+    will-change: transform;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .collectible-float { animation: none; }
+}

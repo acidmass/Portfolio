@@ -13,8 +13,8 @@ export function Hero() {
 
   return (
     <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-white text-[#151515]">
-      <Container className="relative flex flex-col items-center pb-16 pt-6 text-center md:pb-24 md:pt-10">
-        <div className="relative isolate grid min-h-[min(780px,88svh)] w-full place-items-center overflow-hidden sm:min-h-[min(900px,92svh)]">
+      <Container className="relative flex flex-col items-center pb-14 pt-2 text-center md:pb-24 md:pt-6">
+        <div className="relative isolate grid min-h-[min(760px,85svh)] w-full place-items-center overflow-hidden sm:min-h-[min(880px,90svh)] lg:min-h-[min(940px,94svh)]">
           <h1 id="hero-title" className="sr-only">{site.name}</h1>
           <div className="hero-marquee pointer-events-none absolute inset-x-0 top-1/2 z-0 -translate-y-1/2 overflow-hidden text-[#002FA7]" aria-hidden="true">
             <div className="hero-marquee-track">
@@ -22,12 +22,15 @@ export function Hero() {
               <span className="hero-marquee-copy">CARMEN MARÍA PÉREZ · UI/UX · WEB · VISUAL · </span>
             </div>
           </div>
-          <div className="relative z-10 mx-auto w-[min(90vw,570px)] sm:w-[min(79vw,640px)] lg:w-[min(57vw,660px)]">
+          <div className="relative z-10 mx-auto w-[min(98vw,620px)] sm:w-[min(88vw,740px)] lg:w-[min(75vw,820px)] xl:w-[min(69vw,870px)]">
             <Collectible />
           </div>
+          <span className="pointer-events-none absolute bottom-4 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap text-[10px] font-medium uppercase tracking-[0.18em] text-[#555] sm:bottom-7" aria-hidden="true">
+            {copy(language, 'Desliza para explorar', 'Drag to explore')}
+          </span>
         </div>
 
-        <p className="mt-1 max-w-[620px] text-balance text-lg leading-[1.35] font-medium md:mt-4 md:text-xl">
+        <p className="mt-4 max-w-[620px] text-balance text-lg leading-[1.35] font-medium md:mt-6 md:text-xl">
           {copy(
             language,
             'Diseño interfaces, webs y experiencias visuales con una mirada editorial, atención al detalle y conocimiento de desarrollo web.',
