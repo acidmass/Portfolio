@@ -66,7 +66,7 @@ export function SiteHeader() {
                   href={item.href}
                   aria-current={isActive(item.href) ? 'page' : undefined}
                   className={cn(
-                    'border-b border-transparent pb-1 text-sm font-medium transition-colors hover:border-current focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4',
+                    'border-b border-transparent pb-1 text-base font-medium transition-colors hover:border-current focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4',
                     isActive(item.href) && 'border-current'
                   )}
                 >
@@ -78,22 +78,27 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-3 md:ml-5 md:gap-5">
-          <div role="group" aria-label={language === 'en' ? 'Language' : 'Idioma'} className="inline-flex items-center gap-1 text-xs">
-            {(['es', 'en'] as const).map((option: Language, index) => (
-              <span key={option} className="inline-flex items-center gap-1">
-                {index > 0 && <span aria-hidden="true" className="text-muted-foreground">/</span>}
-                <button
-                  type="button"
-                  aria-pressed={language === option}
-                  onClick={() => setLanguage(option)}
-                  className={cn(
-                    'min-h-11 min-w-8 px-1 transition-colors hover:text-brand focus-visible:outline focus-visible:outline-2',
-                    language === option ? 'font-bold text-foreground' : 'font-normal text-muted-foreground'
-                  )}
-                >
-                  {option.toUpperCase()}
-                </button>
-              </span>
+          <div role="group" aria-label={language === 'en' ? 'Language' : 'Idioma'} className="relative grid h-11 w-[104px] grid-cols-2 items-center rounded-full border border-line bg-secondary p-1">
+            <span
+              aria-hidden="true"
+              className={cn(
+                'pointer-events-none absolute inset-y-1 w-[calc(50%-4px)] rounded-full bg-[#002FA7] shadow-sm transition-[left] duration-200 ease-out motion-reduce:transition-none',
+                language === 'es' ? 'left-1' : 'left-1/2'
+              )}
+            />
+            {(['es', 'en'] as const).map((option: Language) => (
+              <button
+                key={option}
+                type="button"
+                aria-pressed={language === option}
+                onClick={() => setLanguage(option)}
+                className={cn(
+                  'relative z-10 inline-flex h-full items-center justify-center rounded-full text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2',
+                  language === option ? 'text-white' : 'text-[#555] hover:text-[#171717]'
+                )}
+              >
+                {option.toUpperCase()}
+              </button>
             ))}
           </div>
           <button
