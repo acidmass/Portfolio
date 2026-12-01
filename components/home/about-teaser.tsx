@@ -10,7 +10,7 @@ export function AboutTeaser() {
   const { language } = useLanguage()
 
   return (
-    <section id="sobre-mi" aria-labelledby="about-title" className="relative z-10 scroll-mt-[3.75rem] bg-[#002FA7] text-white md:scroll-mt-[4.75rem]">
+    <section id="sobre-mi" aria-labelledby="about-title" className="relative z-10 isolate min-h-[calc(100svh-3.75rem)] scroll-mt-[3.75rem] bg-[#002FA7] text-white md:min-h-[calc(100svh-4.75rem)] md:scroll-mt-[4.75rem]">
       <Container className="py-16 md:py-24 lg:py-28">
         <p className="mb-9 text-sm font-medium tracking-tight text-white/80 md:mb-12">
           {copy(language, 'Sobre mí · Qué hago', 'About me · What I do')}
