@@ -36,9 +36,9 @@ export function Hero() {
   const showBubbles = () => setBubblesVisible(true)
 
   return (
-    <section aria-label={copy(language, 'Presentación visual de Carmen María Pérez', 'Visual introduction to Carmen María Pérez')} className="sticky top-[3.75rem] z-0 isolate overflow-hidden bg-white text-[#151515] md:top-[4.75rem]">
+    <section aria-label={copy(language, 'Presentación visual de Carmen María Pérez', 'Visual introduction to Carmen María Pérez')} className="sticky top-[3.75rem] z-0 isolate min-h-[calc(100svh-3.75rem)] overflow-hidden bg-white text-[#151515] md:top-[4.75rem] md:min-h-[calc(100svh-4.75rem)]">
       <Container className="relative pb-10 pt-5 md:pb-16 md:pt-8">
-        <div className="relative isolate grid min-h-[min(700px,82svh)] w-full place-items-center sm:min-h-[min(800px,88svh)]">
+        <div className="relative isolate grid min-h-[max(590px,calc(100svh-8rem))] w-full place-items-center md:min-h-[max(650px,calc(100svh-10rem))]">
           <div className="hero-marquee pointer-events-none absolute left-1/2 top-1/2 z-0 w-screen max-w-none -translate-x-1/2 -translate-y-1/2 overflow-hidden text-[#002FA7]" aria-hidden="true">
             <div className="hero-marquee-track">
               <span className="hero-marquee-copy">CARMEN MARÍA PÉREZ · UI/UX · WEB · VISUAL · </span>
