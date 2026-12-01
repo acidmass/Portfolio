@@ -158,30 +158,32 @@
 }
 
 
-/* Minimal, continuously moving collection of square project images. */
-.projects-loop-window {
-  width: 100%;
-  overflow: hidden;
-  padding-block: 4px 12px;
+/* User-controlled horizontal projects: mouse drag, touch swipe, wheel, buttons, keyboard. */
+.projects-manual-scroller {
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: clamp(16px, 4vw, 56px);
+  scrollbar-width: thin;
+  scrollbar-color: #002fa7 transparent;
+  cursor: grab;
+  padding: 4px clamp(16px, 4vw, 56px) 18px;
 }
-.projects-loop-track {
+.projects-manual-scroller:active { cursor: grabbing; }
+.projects-manual-track {
   display: flex;
   width: max-content;
-  animation: projects-loop-move 72s linear infinite;
-  will-change: transform;
-}
-.projects-loop-half,
-.projects-loop-set {
-  display: flex;
-  flex: none;
   gap: clamp(18px, 2.2vw, 36px);
 }
-.projects-loop-set { padding-right: clamp(18px, 2.2vw, 36px); }
 .projects-loop-item {
   flex: none;
   width: clamp(290px, 38vw, 520px);
+  scroll-snap-align: start;
 }
-/* Hover/focus reveal with a first-tap reveal on touch devices. */
+.projects-manual-scroller .project-reveal,
+.projects-manual-scroller .project-reveal img,
+.projects-manual-scroller .project-reveal-info { -webkit-user-drag: none; user-select: none; }
 .project-reveal > img {
   transition: transform 600ms cubic-bezier(.2,.8,.2,1);
 }
@@ -208,20 +210,11 @@
   opacity: 1;
   transform: none;
 }
-@keyframes projects-loop-move {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-@media (hover: hover) {
-  .projects-loop-window:hover .projects-loop-track { animation-play-state: paused; }
-}
-.projects-loop-window:focus-within .projects-loop-track { animation-play-state: paused; }
 @media (max-width: 640px) {
-   .projects-loop-item { width: 84vw; max-width: 420px; }
+  .projects-loop-item { width: 84vw; max-width: 420px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .projects-loop-window { overflow-x: auto; overscroll-behavior-x: contain; }
-  .projects-loop-track { animation: none; will-change: auto; }
+  .projects-manual-scroller { scroll-behavior: auto; }
   .project-reveal > img, .project-reveal-info { transition: none; }
 }
 
