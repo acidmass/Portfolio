@@ -45,8 +45,11 @@ export function SiteFooter() {
 
         <div className="mt-16 flex flex-col gap-6 border-t border-white/30 pt-6 text-xs text-white/80 md:mt-24 md:flex-row md:items-center md:justify-between">
           <div className="space-y-1">
-            <p className="font-semibold text-white">{site.name}</p>
-            <p>{copy(language, site.role, 'Junior Web & UI/UX Designer')}</p>
+            <p className="font-medium text-white">
+              {copy(language, 'Diseñado y desarrollado con 🤍 por', 'Designed and developed with 🤍 by')}{' '}
+              {site.name}
+            </p>
+            <p>© {new Date().getFullYear()} {site.name}</p>
           </div>
           <nav aria-label={copy(language, 'Pie de página', 'Footer')}>
             <ul className="flex flex-wrap gap-x-5 gap-y-3">
@@ -60,7 +63,6 @@ export function SiteFooter() {
             </ul>
           </nav>
           <div className="flex items-center justify-between gap-5 md:justify-end">
-            <span>© {new Date().getFullYear()}</span>
             <a href="#top" className="underline-offset-4 hover:underline focus-visible:outline-white">
               {copy(language, 'Volver arriba ↑', 'Back to top ↑')}
             </a>
