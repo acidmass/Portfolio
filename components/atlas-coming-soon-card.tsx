@@ -24,10 +24,10 @@ export function AtlasComingSoonCard({ sizes }: { sizes: string }) {
       <span className="absolute right-3 top-3 z-10 rounded-full border border-white/60 bg-black/55 px-3 py-1.5 text-[11px] font-semibold tracking-wide text-white backdrop-blur-sm sm:right-5 sm:top-5">
         {en ? 'Coming soon' : 'Próximamente'}
       </span>
-      <span className="project-reveal-info" aria-hidden="true">
+      <span className="project-reveal-info">
         <span className="block text-lg font-semibold leading-tight tracking-tight sm:text-2xl">ATLAS</span>
-        <span className="mt-1.5 block text-xs leading-relaxed text-white/85 sm:text-sm">
-          {en ? 'Botanical atlas · Digital experience' : 'Atlas botánico · Experiencia digital'}
+        <span className="mt-2 line-clamp-2 block text-xs leading-relaxed text-white/95 sm:line-clamp-3 sm:text-sm">
+          {en ? 'An interactive botanical atlas exploring design, documentation and the therapeutic uses of plants.' : 'Un atlas botánico interactivo que explora la relación entre diseño, documentación y usos terapéuticos de las plantas.'}
         </span>
       </span>
     </div>
