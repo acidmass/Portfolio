@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useLanguage } from '@/components/language-provider'
 import { copy } from '@/lib/i18n'
 import { SkillsReveal } from './skills-reveal'
+import { InteractiveName } from './interactive-name'
 import { Container } from '../container'
 
 export function AboutTeaser() {
@@ -20,11 +21,7 @@ export function AboutTeaser() {
           id="about-title"
           className="max-w-[1080px] text-pretty text-[clamp(1.75rem,4vw,4rem)] font-semibold leading-[1.13] tracking-[-0.045em]"
         >
-          {copy(
-            language,
-            'Soy Carmen María.',
-            'I’m Carmen María.',
-          )}
+          {copy(language, 'Soy ', 'I’m ')}<InteractiveName />.
           <span className="mt-4 block text-white/95 md:mt-5">
             {copy(
               language,
