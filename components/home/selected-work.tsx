@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowUpRight } from 'lucide-react'
+import { useCallback, useRef, useState } from 'react'
 import { useLanguage } from '@/components/language-provider'
 import { copy, localizeProject, localizeProjectMedia } from '@/lib/i18n'
 import { featuredProjects } from '@/lib/projects'
@@ -10,56 +10,105 @@ import { Container } from '../container'
 
 export function SelectedWork() {
   const { language } = useLanguage()
+  const trackRef = useRef<HTMLOListElement>(null)
+  const [activeIndex, setActiveIndex] = useState(0)
+
+  const updateActive = useCallback(() => {
+    const track = trackRef.current
+    if (!track) return
+
+    const center = track.scrollLeft + track.clientWidth / 2
+    const cards = Array.from(track.children) as HTMLElement[]
+    let nearest = 0
+    let minDistance = Infinity
+
+    cards.forEach((card, index) => {
+      const cardCenter = card.offsetLeft + card.offsetWidth / 2
+      const distance = Math.abs(cardCenter - center)
+      if (distance < minDistance) {
+        minDistance = distance
+        nearest = index
+      }
+    })
+
+    setActiveIndex((previous) => previous === nearest ? previous : nearest)
+  }, [])
+
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLOListElement>) => {
+    if (event.target !== event.currentTarget || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return
+    const track = trackRef.current
+    const slides = track ? Array.from(track.children) as HTMLElement[] : []
+    if (!track || !slides.length) return
+    event.preventDefault()
+    const next = Math.max(0, Math.min(slides.length - 1, activeIndex + (event.key === 'ArrowRight' ? 1 : -1)))
+    const card = slides[next]
+    track.scrollTo({
+      left: card.offsetLeft + card.offsetWidth / 2 - track.clientWidth / 2,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    })
+    setActiveIndex(next)
+  }
 
   return (
-    <section id="selected-work" aria-labelledby="selected-title" className="overflow-hidden bg-white text-[#171717]">
-      <Container className="pb-24 pt-20 md:pb-36 md:pt-28">
-        <h2 id="selected-title" className="text-balance text-4xl font-medium tracking-tight md:text-6xl">
+    <section id="selected-work" aria-labelledby="selected-title" className="overflow-hidden bg-white py-24 text-[#171717] md:py-32">
+      <Container>
+        <h2 id="selected-title" className="mb-12 text-balance text-4xl font-medium tracking-tight md:mb-16 md:text-6xl">
           {copy(language, 'Proyectos seleccionados', 'Selected work')}
         </h2>
+      </Container>
 
-        <ol
-          tabIndex={0}
-          aria-label={copy(language, 'Proyectos seleccionados, desplazamiento horizontal', 'Selected work, horizontal scrolling')}
-          className="project-blister-track relative mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain pb-6 outline-offset-4 focus-visible:outline-2 focus-visible:outline-[#002FA7] md:mt-14 md:gap-8"
-        >
-          {featuredProjects.map((source) => {
-            const project = localizeProject(source, language)
-            const cover = localizeProjectMedia(project.cover, language)
-            return (
-              <li key={project.slug} className="w-[min(83vw,400px)] shrink-0 snap-start sm:w-[min(62vw,460px)] xl:w-[min(38vw,505px)]">
-                <Link
-                  href={`/projects/${project.slug}`}
-                  aria-label={copy(language, `Explorar ${project.title}`, `Explore ${project.title}`)}
-                  className="project-blister-card group relative flex h-full flex-col overflow-hidden rounded-[30px] border border-[#d6dbe2] bg-[#f7f8fa] p-3 shadow-[0_12px_42px_rgba(27,39,58,0.07)] outline-offset-4 transition-transform duration-500 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-[#002FA7] motion-reduce:transform-none sm:p-4"
-                >
-                  <div className="project-blister-chamber relative aspect-[4/4.5] overflow-hidden rounded-[23px] border border-white/80 bg-[#eef0f3] shadow-[inset_0_2px_8px_rgba(80,100,130,0.12),inset_0_-3px_7px_rgba(255,255,255,0.95)]">
+      <ol
+        ref={trackRef}
+        onScroll={updateActive}
+        onKeyDown={handleKeyDown}
+        tabIndex={0}
+        aria-label={copy(language, 'Galería de proyectos, desplázate horizontalmente', 'Project gallery, scroll horizontally')}
+        className="blister-carousel flex snap-x snap-mandatory items-stretch gap-5 overflow-x-auto overscroll-x-contain py-10 outline-offset-[-6px] focus-visible:outline-2 focus-visible:outline-[#002FA7] md:gap-9"
+      >
+        {featuredProjects.map((source, index) => {
+          const project = localizeProject(source, language)
+          const cover = localizeProjectMedia(project.cover, language)
+          const position = index < activeIndex ? 'is-before' : index > activeIndex ? 'is-after' : 'is-active'
+
+          return (
+            <li
+              key={project.slug}
+              className="blister-slide w-[82vw] max-w-[410px] shrink-0 snap-center md:w-[40vw] md:max-w-[490px]"
+            >
+              <Link
+                href={`/projects/${project.slug}`}
+                className={`blister-card group relative block h-full rounded-[32px] outline-offset-4 focus-visible:outline-2 focus-visible:outline-[#002FA7] ${position}`}
+                aria-label={copy(language, `Explorar ${project.title}`, `Explore ${project.title}`)}
+              >
+                <div className="blister-shell flex h-full flex-col">
+                  <div className="blister-image">
                     {cover.src && (
                       <Image
                         src={cover.src}
                         alt={cover.alt}
                         fill
-                        sizes="(max-width: 640px) 85vw, (max-width: 1280px) 60vw, 505px"
-                        className={`project-blister-image transition-transform duration-700 ease-out group-hover:scale-[1.035] motion-reduce:transition-none ${cover.fit === 'contain' ? 'object-contain' : 'object-cover'}`}
+                        sizes="(max-width: 767px) 82vw, (max-width: 1225px) 40vw, 490px"
+                        className={cover.fit === 'contain' ? 'object-contain' : 'object-cover'}
                       />
                     )}
-                    <span aria-hidden="true" className="project-blister-gloss pointer-events-none absolute inset-0 z-10 rounded-[inherit]" />
-                    <span className="absolute inset-x-5 bottom-5 z-20 flex translate-y-2 items-center justify-between gap-2 rounded-full bg-[#002FA7] px-5 py-3 text-sm font-semibold text-white opacity-0 shadow-lg transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 max-md:translate-y-0 max-md:opacity-100 motion-reduce:transition-none">
-                      {copy(language, 'Explorar proyecto', 'Explore project')}
-                      <ArrowUpRight size={18} aria-hidden="true" />
+                    <span className="blister-reflection" aria-hidden="true" />
+                    <span className="blister-inner-edge" aria-hidden="true" />
+                  </div>
+
+                  <div className="blister-content flex flex-1 flex-col">
+                    <p className="blister-category">{project.categories.join(' · ')}</p>
+                    <h3 className="blister-title">{project.title}</h3>
+                    {project.description && <p className="blister-description">{project.description}</p>}
+                    <span className="blister-action mt-auto">
+                      {copy(language, 'Explorar proyecto ↗', 'Explore project ↗')}
                     </span>
                   </div>
-                  <div className="relative z-20 flex flex-1 flex-col px-2 pb-3 pt-6 sm:px-3">
-                    <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#002FA7]">{project.categories.join(' · ')}</p>
-                    <h3 className="mt-3 text-3xl font-semibold leading-tight tracking-tight md:text-4xl">{project.title}</h3>
-                    {project.description && <p className="mt-4 line-clamp-3 text-sm leading-relaxed text-[#595f68] md:text-base">{project.description}</p>}
-                  </div>
-                </Link>
-              </li>
-            )
-          })}
-        </ol>
-      </Container>
+                </div>
+              </Link>
+            </li>
+          )
+        })}
+      </ol>
     </section>
   )
 }
