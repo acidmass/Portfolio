@@ -280,11 +280,13 @@
   height: 100%;
   overflow: visible;
   filter: drop-shadow(0 4px 10px rgb(0 47 167 / .035));
+  transition: transform 450ms cubic-bezier(.2,.8,.2,1);
 }
 .hero-bubble-label {
   position: relative;
   z-index: 1;
   padding: 0 15px 9px;
+  transition: transform 350ms cubic-bezier(.2,.8,.2,1);
 }
 .hero-bubbles.is-visible .hero-bubble,
 .hero-bubble:focus-visible {
@@ -295,8 +297,19 @@
   transition-delay: 0ms;
 }
 .hero-bubbles.is-visible .hero-bubble-cv { transition-delay: 110ms; }
-.hero-bubble:hover .hero-bubble-label,
-.hero-bubble:focus-visible .hero-bubble-label { text-decoration: underline; text-underline-offset: 3px; }
+/* Motion, rather than underlining, signals that each bubble is clickable. */
+@media (hover: hover) {
+  .hero-bubble:hover .hero-bubble-outline {
+    animation: hero-bubble-nudge 700ms cubic-bezier(.2,.8,.2,1) both;
+  }
+  .hero-bubble:hover .hero-bubble-label { transform: translateY(-2px); }
+}
+.hero-bubble:focus-visible .hero-bubble-outline { animation: hero-bubble-nudge 700ms cubic-bezier(.2,.8,.2,1) both; }
+@keyframes hero-bubble-nudge {
+  0%, 100% { transform: translateY(0) scale(1); }
+  40% { transform: translateY(-5px) scale(1.025); }
+  72% { transform: translateY(-2px) scale(.995); }
+}
 .hero-bubble:focus-visible { outline: 2px solid #002fa7; outline-offset: 4px; }
 .hero-bubble-work {
   left: max(0%, calc(50% - 405px));
@@ -306,8 +319,15 @@
   right: max(0%, calc(50% - 405px));
   bottom: 23%;
 }
-.hero-bubble-cv .hero-bubble-outline {
-  transform: scaleX(-1);
+.hero-bubble-work .hero-bubble-outline { transform: scaleX(-1); }
+@media (hover: hover) {
+  .hero-bubble-work:hover .hero-bubble-outline { animation-name: hero-bubble-nudge-mirrored; }
+}
+.hero-bubble-work:focus-visible .hero-bubble-outline { animation-name: hero-bubble-nudge-mirrored; }
+@keyframes hero-bubble-nudge-mirrored {
+  0%, 100% { transform: scaleX(-1) translateY(0) scale(1); }
+  40% { transform: scaleX(-1) translateY(-5px) scale(1.025); }
+  72% { transform: scaleX(-1) translateY(-2px) scale(.995); }
 }
 @media (max-width: 767px) {
   .hero-bubble {
@@ -318,5 +338,9 @@
   .hero-bubble-cv { right: 0; bottom: 3%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-bubble { transition: none; transform: none; }
+  .hero-bubble, .hero-bubble-outline, .hero-bubble-label { transition: none; }
+  .hero-bubble { transform: none; }
+  .hero-bubble:focus-visible .hero-bubble-outline,
+  .hero-bubble:hover .hero-bubble-outline { animation: none; }
+  .hero-bubble:hover .hero-bubble-label { transform: none; }
 }
