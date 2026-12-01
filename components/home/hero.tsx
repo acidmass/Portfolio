@@ -36,7 +36,7 @@ export function Hero() {
   const showBubbles = () => setBubblesVisible(true)
 
   return (
-    <section aria-label={copy(language, 'Presentación visual de Carmen María Pérez', 'Visual introduction to Carmen María Pérez')} className="relative isolate overflow-hidden bg-white text-[#151515]">
+    <section aria-label={copy(language, 'Presentación visual de Carmen María Pérez', 'Visual introduction to Carmen María Pérez')} className="sticky top-[3.75rem] z-0 isolate overflow-hidden bg-white text-[#151515] md:top-[4.75rem]">
       <Container className="relative pb-10 pt-5 md:pb-16 md:pt-8">
         <div className="relative isolate grid min-h-[min(700px,82svh)] w-full place-items-center sm:min-h-[min(800px,88svh)]">
           <div className="hero-marquee pointer-events-none absolute left-1/2 top-1/2 z-0 w-screen max-w-none -translate-x-1/2 -translate-y-1/2 overflow-hidden text-[#002FA7]" aria-hidden="true">
@@ -83,12 +83,6 @@ export function Hero() {
               </a>
             )}
           </nav>
-        </div>
-        <div className="hero-scroll-prompt relative z-20 mt-5 flex justify-center pb-2 sm:mt-0">
-          <a href="#sobre-mi" className="group inline-flex min-h-11 flex-col items-center justify-center gap-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#002FA7] transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#002FA7]">
-            <span>{copy(language, 'Desliza para conocerme', 'Scroll to meet me')}</span>
-            <span aria-hidden="true" className="hero-scroll-arrow text-xl font-normal leading-none">↓</span>
-          </a>
         </div>
       </Container>
     </section>
