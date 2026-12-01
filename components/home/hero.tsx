@@ -13,14 +13,14 @@ export function Hero() {
   return (
     <section aria-label={copy(language, 'Presentación visual de Carmen María Pérez', 'Visual introduction to Carmen María Pérez')} className="relative isolate overflow-hidden bg-white text-[#151515]">
       <Container className="relative pb-10 pt-5 md:pb-16 md:pt-8">
-        <div className="relative isolate grid min-h-[min(760px,88svh)] w-full place-items-center sm:min-h-[min(860px,92svh)]">
+        <div className="relative isolate grid min-h-[min(700px,82svh)] w-full place-items-center sm:min-h-[min(800px,88svh)]">
           <div className="hero-marquee pointer-events-none absolute left-1/2 top-1/2 z-0 w-screen max-w-none -translate-x-1/2 -translate-y-1/2 overflow-hidden text-[#002FA7]" aria-hidden="true">
             <div className="hero-marquee-track">
               <span className="hero-marquee-copy">CARMEN MARÍA PÉREZ · UI/UX · WEB · VISUAL · </span>
               <span className="hero-marquee-copy">CARMEN MARÍA PÉREZ · UI/UX · WEB · VISUAL · </span>
             </div>
           </div>
-          <div className="relative z-10 mx-auto w-[min(92vw,63svh,660px)]">
+          <div className="relative z-10 mx-auto w-[min(84vw,56svh,570px)]">
             <Collectible />
           </div>
 
