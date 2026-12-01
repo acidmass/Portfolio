@@ -8,8 +8,10 @@ export const metadata = pageMetadata('/', 'Diseñadora web y UI/UX junior', 'Car
 export default function HomePage() {
   return (
     <>
-      <Hero />
-      <AboutTeaser />
+      <div className="relative isolate">
+        <Hero />
+        <AboutTeaser />
+      </div>
       <SelectedWork />
     </>
   )
