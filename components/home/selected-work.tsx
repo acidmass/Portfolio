@@ -2,8 +2,7 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { useLanguage } from '@/components/language-provider'
 import { copy, localizeProject, localizeProjectMedia } from '@/lib/i18n'
 import { featuredProjects } from '@/lib/projects'
@@ -11,79 +10,18 @@ import { Container } from '../container'
 
 export function SelectedWork() {
   const { language } = useLanguage()
-  const track = useRef<HTMLOListElement>(null)
-  const [active, setActive] = useState(0)
-
-  useEffect(() => {
-    const element = track.current
-    if (!element) return
-    const update = () => {
-      const cards = Array.from(element.children) as HTMLElement[]
-      if (!cards.length) return
-      const x = element.scrollLeft + cards[0].offsetLeft
-      const nearest = cards.reduce((best, card, index) =>
-        Math.abs(card.offsetLeft - x) <
-        Math.abs(cards[best].offsetLeft - x) ? index : best, 0)
-      // offsetLeft can be relative to a positioned ancestor; comparing against scrollLeft
-      // is safe here because the track itself is positioned.
-      setActive(nearest)
-    }
-    element.addEventListener('scroll', update, { passive: true })
-    window.addEventListener('resize', update)
-    return () => {
-      element.removeEventListener('scroll', update)
-      window.removeEventListener('resize', update)
-    }
-  }, [])
-
-  const move = (direction: -1 | 1) => {
-    const element = track.current
-    if (!element) return
-    const cards = Array.from(element.children) as HTMLElement[]
-    const index = Math.max(0, Math.min(cards.length - 1, active + direction))
-    if (cards[index]) {
-      element.scrollTo({
-        left: cards[index].offsetLeft - cards[0].offsetLeft,
-        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-      })
-    }
-    setActive(index)
-  }
 
   return (
     <section id="selected-work" aria-labelledby="selected-title" className="overflow-hidden bg-white text-[#171717]">
-      <Container className="pt-20 pb-24 md:pt-28 md:pb-36">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div className="max-w-3xl">
-            <p className="eyebrow mb-5 text-[#002FA7]">{copy(language, 'Una selección de trabajos', 'A selection of work')}</p>
-            <h2 id="selected-title" className="text-balance text-4xl font-medium tracking-tight md:text-6xl">
-              {copy(language, 'Proyectos seleccionados', 'Selected work')}
-            </h2>
-            <p className="mt-5 max-w-lg text-base leading-relaxed text-[#666] md:text-lg">
-              {copy(language, 'Interfaces, identidad y experiencias digitales. Cada proyecto, una manera distinta de abordar el diseño.', 'Interfaces, identity and digital experiences. Each project explores a different approach to design.')}
-            </p>
-          </div>
-          <div className="flex items-center gap-3">
-            <Link href="/work" className="inline-flex min-h-11 items-center gap-1.5 border-b border-[#171717] text-sm font-medium hover:border-[#002FA7] hover:text-[#002FA7]">
-              {copy(language, 'Todos los proyectos', 'All projects')} <ArrowUpRight aria-hidden="true" size={16} />
-            </Link>
-            {featuredProjects.length > 1 && (
-              <div className="ml-3 flex gap-2">
-                <button type="button" onClick={() => move(-1)} disabled={active === 0} aria-label={copy(language, 'Proyecto anterior', 'Previous project')} className="grid size-11 place-items-center rounded-full border border-[#d5d5d5] transition-colors hover:border-[#002FA7] hover:text-[#002FA7] disabled:cursor-not-allowed disabled:opacity-30">
-                  <ArrowLeft size={18} aria-hidden="true" />
-                </button>
-                <button type="button" onClick={() => move(1)} disabled={active >= featuredProjects.length - 1} aria-label={copy(language, 'Proyecto siguiente', 'Next project')} className="grid size-11 place-items-center rounded-full border border-[#d5d5d5] transition-colors hover:border-[#002FA7] hover:text-[#002FA7] disabled:cursor-not-allowed disabled:opacity-30">
-                  <ArrowRight size={18} aria-hidden="true" />
-                </button>
-              </div>
-            )}
-          </div>
-        </div>
+      <Container className="pb-24 pt-20 md:pb-36 md:pt-28">
+        <h2 id="selected-title" className="text-balance text-4xl font-medium tracking-tight md:text-6xl">
+          {copy(language, 'Proyectos seleccionados', 'Selected work')}
+        </h2>
 
         <ol
-          ref={track}
-          aria-label={copy(language, 'Carrusel de proyectos', 'Projects carousel')}
-          className="project-blister-track relative mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain pb-6 md:mt-16 md:gap-8"
+          tabIndex={0}
+          aria-label={copy(language, 'Proyectos seleccionados, desplazamiento horizontal', 'Selected work, horizontal scrolling')}
+          className="project-blister-track relative mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain pb-6 outline-offset-4 focus-visible:outline-2 focus-visible:outline-[#002FA7] md:mt-14 md:gap-8"
         >
           {featuredProjects.map((source) => {
             const project = localizeProject(source, language)
@@ -121,10 +59,6 @@ export function SelectedWork() {
             )
           })}
         </ol>
-        <div className="mt-2 flex items-center justify-between text-xs font-medium text-[#686868]">
-          <span>{copy(language, 'Desliza para descubrir', 'Swipe to explore')}</span>
-          <span aria-live="polite" className="tabular-nums">{String(active + 1).padStart(2, '0')} / {String(featuredProjects.length).padStart(2, '0')}</span>
-        </div>
       </Container>
     </section>
   )
