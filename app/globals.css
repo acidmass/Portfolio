@@ -40,6 +40,10 @@
 :root {
   color-scheme: light;
   --background: #ffffff;
+  --portfolio-soft: #F0F3FF;
+  --portfolio-ink: #171717;
+  --portfolio-blue: #002FA7;
+  --portfolio-blue-deep: #071D5F;
   --foreground: #171717;
   --card: #ffffff;
   --card-foreground: #171717;
