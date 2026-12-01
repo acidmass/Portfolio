@@ -11,7 +11,7 @@ export function SelectedWork() {
   const { language } = useLanguage()
 
   const projectCards = (accessible: boolean, iteration: number) => (
-    <ul className="projects-loop-set" aria-hidden={accessible ? undefined : true} inert={!accessible}>
+    <ul className="projects-loop-set" aria-hidden={accessible ? undefined : true}>
       {featuredProjects.map((source) => (
         <li key={`${iteration}-${source.slug}`} className="projects-loop-item">
           <ProjectRevealCard
@@ -42,7 +42,7 @@ export function SelectedWork() {
             {projectCards(false, 2)}
             {projectCards(false, 3)}
           </div>
-          <div className="projects-loop-half" aria-hidden="true" inert>
+          <div className="projects-loop-half" aria-hidden="true">
             {projectCards(false, 4)}
             {projectCards(false, 5)}
             {projectCards(false, 6)}

@@ -2,7 +2,6 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { useState, type MouseEvent } from 'react'
 import { useLanguage } from '@/components/language-provider'
 import { copy, localizeProject, localizeProjectMedia } from '@/lib/i18n'
 import type { Project } from '@/lib/projects'
@@ -17,24 +16,13 @@ export function ProjectRevealCard({ source, accessible = true, sizes }: Props) {
   const { language } = useLanguage()
   const project = localizeProject(source, language)
   const cover = localizeProjectMedia(project.cover, language)
-  const [revealed, setRevealed] = useState(false)
-
-  const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
-    // First tap reveals project details; second tap follows the link.
-    // Mouse and keyboard activations navigate immediately.
-    if (window.matchMedia('(hover: none) and (pointer: coarse)').matches && !revealed) {
-      event.preventDefault()
-      setRevealed(true)
-    }
-  }
 
   return (
     <Link
       href={`/projects/${project.slug}`}
       tabIndex={accessible ? undefined : -1}
       aria-label={copy(language, `Ver proyecto ${project.title}`, `View project ${project.title}`)}
-      onClick={accessible ? handleClick : undefined}
-      className={`project-reveal group relative block aspect-square w-full overflow-hidden bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#002FA7] ${revealed ? 'is-revealed' : ''}`}
+      className={`project-reveal group relative block aspect-square w-full overflow-hidden bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#002FA7]`}
     >
       {cover.src && (
         <Image
