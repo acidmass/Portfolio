@@ -3,16 +3,17 @@
 import Link from 'next/link'
 import { useLanguage } from '@/components/language-provider'
 import { copy } from '@/lib/i18n'
+import { SkillsReveal } from './skills-reveal'
 import { Container } from '../container'
 
 export function AboutTeaser() {
   const { language } = useLanguage()
 
   return (
-    <section aria-labelledby="about-title" className="bg-[#ebebeb] text-[#171717]">
+    <section aria-labelledby="about-title" className="bg-[#002FA7] text-white">
       <Container className="py-16 md:py-24 lg:py-28">
-        <p className="mb-10 text-sm font-semibold tracking-tight md:mb-14">
-          {copy(language, 'Sobre mí', 'About me')}
+        <p className="mb-9 text-sm font-semibold tracking-tight text-white md:mb-12">
+          {copy(language, 'Sobre mí · Qué hago', 'About me · What I do')}
         </p>
 
         <h2
@@ -21,25 +22,32 @@ export function AboutTeaser() {
         >
           {copy(
             language,
-            'Diseño interfaces y experiencias web que unen claridad, criterio visual y conocimiento técnico. He trabajado en diseño y maquetación web con WordPress y Elementor, y desarrollo componentes con HTML, CSS y JavaScript.',
-            'I design interfaces and web experiences that bring clarity, visual judgement and technical knowledge together. My experience includes web design and implementation with WordPress and Elementor, and building components with HTML, CSS and JavaScript.',
+            'Diseño interfaces y experiencias web con criterio visual y conocimiento técnico. Aporto a los equipos una mirada interdisciplinar, atención al detalle y capacidad para convertir ideas en soluciones digitales.',
+            'I design interfaces and web experiences with visual judgement and technical knowledge. I bring an interdisciplinary perspective, attention to detail and the ability to turn ideas into digital solutions to a team.',
           )}
         </h2>
 
-        <div className="mt-10 flex flex-col gap-6 border-t border-[#c7c7c7] pt-6 sm:flex-row sm:items-end sm:justify-between md:mt-14">
-          <p className="max-w-2xl text-sm leading-relaxed text-[#555] md:text-base">
+        <div className="mt-8 flex flex-col gap-5 border-t border-white/35 pt-6 sm:flex-row sm:items-end sm:justify-between md:mt-12">
+          <p className="max-w-2xl text-sm leading-relaxed text-white/85 md:text-base">
             {copy(
               language,
-              'Mi formación en Gráfica Interactiva e Historia del Arte complementa mi trabajo con una mirada centrada en la composición, la información y la experiencia visual.',
-              'My background in Interactive Graphic Design and Art History complements my work with an approach grounded in composition, information and visual experience.',
+              'Diseñadora web y UI/UX junior, con experiencia en WordPress, Elementor, HTML, CSS y JavaScript.',
+              'Junior web and UI/UX designer with experience in WordPress, Elementor, HTML, CSS and JavaScript.',
             )}
           </p>
           <Link
             href="/about"
-            className="inline-flex min-h-11 shrink-0 items-center self-start border-b border-[#171717] text-sm font-semibold transition-colors hover:border-[#002FA7] hover:text-[#002FA7] sm:self-auto"
+            className="inline-flex min-h-11 shrink-0 items-center self-start border-b border-white/75 text-sm font-semibold text-white transition-colors hover:border-white focus-visible:outline-white sm:self-auto"
           >
             {copy(language, 'Experiencia y formación', 'Experience and education')}
           </Link>
+        </div>
+
+        <div className="mt-12 border-t border-white/35 pt-8 md:mt-16 md:pt-10">
+          <h3 className="mb-6 text-sm font-semibold tracking-tight text-white md:mb-8">
+            {copy(language, 'Habilidades', 'Skills')}
+          </h3>
+          <SkillsReveal />
         </div>
       </Container>
     </section>
