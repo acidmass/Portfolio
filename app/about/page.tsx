@@ -23,7 +23,7 @@ export default function AboutPage() {
             <p className="text-sm text-[#666]"><LocalizedText es={site.location} en="Murcia · Spain" /></p>
           </div>
           <h1 id="about-page-title" className="mt-14 max-w-[1100px] text-balance text-5xl font-medium leading-[1.05] tracking-tight sm:text-6xl md:mt-20 md:text-8xl">
-            <LocalizedText es="Diseñar es mi forma de conectar ideas, imágenes y personas." en="Design is how I connect ideas, images and people." />
+            <LocalizedText es="Diseño interfaces y webs con una base visual y técnica." en="I design interfaces and websites with visual and technical foundations." />
           </h1>
           <div className="mt-16 grid gap-12 border-t border-[#dedede] pt-10 md:mt-24 md:grid-cols-12 md:gap-10">
             <div className="md:col-span-5 lg:col-span-4">
@@ -41,7 +41,7 @@ export default function AboutPage() {
               </p>
               <p className="mt-10 inline-flex items-center gap-2 text-sm font-medium text-[#002FA7]">
                 <span aria-hidden="true" className="size-2 rounded-full bg-[#002FA7]" />
-                <LocalizedText es={site.availability} en="Available for junior opportunities" />
+                <LocalizedText es={site.availability} en="Available to start immediately" />
               </p>
             </div>
           </div>
