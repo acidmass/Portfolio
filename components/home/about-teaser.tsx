@@ -12,41 +12,62 @@ export function AboutTeaser() {
   return (
     <section aria-labelledby="about-title" className="bg-[#002FA7] text-white">
       <Container className="py-16 md:py-24 lg:py-28">
-        <p className="mb-9 text-sm font-semibold tracking-tight text-white md:mb-12">
+        <p className="mb-9 text-sm font-medium tracking-tight text-white/80 md:mb-12">
           {copy(language, 'Sobre mí · Qué hago', 'About me · What I do')}
         </p>
 
-        <h2
+        <h1
           id="about-title"
-          className="max-w-[1080px] text-pretty text-[clamp(1.45rem,3.3vw,3.35rem)] font-semibold leading-[1.14] tracking-[-0.045em]"
+          className="max-w-[1080px] text-pretty text-[clamp(1.75rem,4vw,4rem)] font-semibold leading-[1.13] tracking-[-0.045em]"
         >
           {copy(
             language,
-            'Diseño interfaces y experiencias web con criterio visual y conocimiento técnico. Aporto a los equipos una mirada interdisciplinar, atención al detalle y capacidad para convertir ideas en soluciones digitales.',
-            'I design interfaces and web experiences with visual judgement and technical knowledge. I bring an interdisciplinary perspective, attention to detail and the ability to turn ideas into digital solutions to a team.',
+            'Soy Carmen María.',
+            'I’m Carmen María.',
           )}
-        </h2>
-
-        <div className="mt-8 flex flex-col gap-5 border-t border-white/35 pt-6 sm:flex-row sm:items-end sm:justify-between md:mt-12">
-          <p className="max-w-2xl text-sm leading-relaxed text-white/85 md:text-base">
+          <span className="mt-4 block text-white/95 md:mt-5">
             {copy(
               language,
-              'Diseñadora web y UI/UX junior, con experiencia en WordPress, Elementor, HTML, CSS y JavaScript.',
-              'Junior web and UI/UX designer with experience in WordPress, Elementor, HTML, CSS and JavaScript.',
+              'Diseñadora web y UI/UX junior que conecta el criterio visual con la implementación digital.',
+              'A junior web and UI/UX designer connecting visual thinking with digital implementation.',
             )}
-          </p>
-          <Link
-            href="/about"
-            className="inline-flex min-h-11 shrink-0 items-center self-start border-b border-white/75 text-sm font-semibold text-white transition-colors hover:border-white focus-visible:outline-white sm:self-auto"
-          >
-            {copy(language, 'Experiencia y formación', 'Experience and education')}
-          </Link>
+          </span>
+        </h1>
+
+        <div className="mt-10 grid gap-8 border-t border-white/40 pt-7 md:mt-14 md:grid-cols-12 md:gap-12">
+          <div className="md:col-span-8">
+            <p className="max-w-[720px] text-base leading-relaxed text-white md:text-lg">
+              {copy(
+                language,
+                'Diseño interfaces y experiencias web, y puedo llevarlas a código con HTML, CSS y JavaScript, además de trabajar con WordPress y Elementor. Integro herramientas de IA en mis flujos de diseño y desarrollo como apoyo para explorar, iterar y resolver problemas con criterio propio.',
+                'I design interfaces and web experiences and can bring them to code with HTML, CSS and JavaScript, as well as work with WordPress and Elementor. I integrate AI tools into my design and development workflows to explore ideas, iterate and solve problems while applying my own judgement.',
+              )}
+            </p>
+            <p className="mt-5 max-w-[650px] text-sm leading-relaxed text-white/80 md:text-base">
+              {copy(
+                language,
+                'Aporto a un equipo una mirada interdisciplinar, atención al detalle y capacidad para colaborar entre diseño y tecnología.',
+                'I bring an interdisciplinary perspective, attention to detail and the ability to collaborate across design and technology.',
+              )}
+            </p>
+          </div>
+          <div className="flex flex-col items-start gap-4 md:col-span-4 md:items-end md:text-right">
+            <p className="text-xs font-medium uppercase tracking-[0.12em] text-white/70">
+              {copy(language, 'Diseño + desarrollo + IA', 'Design + development + AI')}
+            </p>
+            <Link
+              href="/about"
+              className="inline-flex min-h-11 items-center border-b border-white/70 text-sm font-semibold text-white transition-colors hover:border-white focus-visible:outline-white"
+            >
+              {copy(language, 'Experiencia y formación', 'Experience and education')}
+            </Link>
+          </div>
         </div>
 
         <div className="mt-12 border-t border-white/35 pt-8 md:mt-16 md:pt-10">
-          <h3 className="mb-6 text-sm font-semibold tracking-tight text-white md:mb-8">
+          <h2 className="mb-6 text-sm font-semibold tracking-tight text-white md:mb-8">
             {copy(language, 'Habilidades', 'Skills')}
-          </h3>
+          </h2>
           <SkillsReveal />
         </div>
       </Container>
