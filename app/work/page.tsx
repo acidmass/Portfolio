@@ -1,7 +1,6 @@
 import { pageMetadata } from '@/lib/page-metadata'
-import Link from 'next/link'
 import { Container } from '@/components/container'
-import { ProjectImage } from '@/components/project-image'
+import { ProjectRevealCard } from '@/components/project-reveal-card'
 import { LocalizedText } from '@/components/localized-text'
 import { projects } from '@/lib/projects'
 
@@ -19,38 +18,18 @@ export default function WorkPage() {
             <LocalizedText es="Proyectos" en="Work" />
           </h1>
           <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/85 md:text-base">
-            <LocalizedText
-              es="Diseño de interfaces, experiencias web e identidad visual."
-              en="Interface design, web experiences and visual identity."
-            />
+            <LocalizedText es="Diseño de interfaces, experiencias web e identidad visual." en="Interface design, web experiences and visual identity." />
           </p>
         </Container>
       </section>
-
-      <Container className="py-12 md:py-20">
-        <ol className="grid grid-cols-2 gap-x-4 gap-y-10 sm:gap-x-6 sm:gap-y-12 lg:gap-x-10 lg:gap-y-16">
+      <Container className="py-8 md:py-12">
+        <ol className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:gap-6">
           {projects.map((project) => (
             <li key={project.slug} className="min-w-0">
-              <Link
-                href={`/projects/${project.slug}`}
-                className="group block h-full rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#002FA7]"
-              >
-                <ProjectImage
-                  media={project.cover}
-                  aspect="aspect-square"
-                  sizes="(max-width: 640px) 45vw, (max-width: 1024px) 43vw, 600px"
-                  interactive
-                />
-                <h2 className="mt-3 break-words text-base font-semibold leading-snug tracking-tight sm:text-xl md:mt-4 md:text-2xl">
-                  {project.title}
-                </h2>
-                <p className="mt-1 text-xs leading-relaxed text-[#666] sm:text-sm">
-                  <LocalizedText
-                    es={project.categories.slice(0, 2).join(' · ')}
-                    en={(project.en?.categories ?? project.categories).slice(0, 2).join(' · ')}
-                  />
-                </p>
-              </Link>
+              <ProjectRevealCard
+                source={project}
+                sizes="(max-width: 640px) 48vw, (max-width: 1024px) 46vw, 700px"
+              />
             </li>
           ))}
         </ol>
