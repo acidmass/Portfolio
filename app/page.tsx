@@ -1,6 +1,5 @@
 import { pageMetadata } from '@/lib/page-metadata'
 import { AboutTeaser } from '@/components/home/about-teaser'
-import { FinalCta } from '@/components/home/final-cta'
 import { Hero } from '@/components/home/hero'
 import { SelectedWork } from '@/components/home/selected-work'
 import { SkillsReveal } from '@/components/home/skills-reveal'
@@ -14,7 +13,6 @@ export default function HomePage() {
       <SkillsReveal />
       <SelectedWork />
       <AboutTeaser />
-      <FinalCta />
     </>
   )
 }
