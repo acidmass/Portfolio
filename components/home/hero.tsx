@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Collectible } from '@/components/collectible'
 import { Container } from '@/components/container'
 import { useLanguage } from '@/components/language-provider'
@@ -26,22 +26,14 @@ function BubbleShape() {
 export function Hero() {
   const { language } = useLanguage()
   const [bubblesVisible, setBubblesVisible] = useState(false)
-  const hideTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
-  useEffect(() => () => {
-    if (hideTimer.current) clearTimeout(hideTimer.current)
+  // Reveal even if visitors never hover the collectible.
+  useEffect(() => {
+    const timer = window.setTimeout(() => setBubblesVisible(true), 2400)
+    return () => window.clearTimeout(timer)
   }, [])
 
-  const showBubbles = () => {
-    if (hideTimer.current) clearTimeout(hideTimer.current)
-    hideTimer.current = null
-    setBubblesVisible(true)
-  }
-
-  const hideBubblesSoon = () => {
-    if (hideTimer.current) clearTimeout(hideTimer.current)
-    hideTimer.current = setTimeout(() => setBubblesVisible(false), 700)
-  }
+  const showBubbles = () => setBubblesVisible(true)
 
   return (
     <section aria-label={copy(language, 'Presentación visual de Carmen María Pérez', 'Visual introduction to Carmen María Pérez')} className="relative isolate overflow-hidden bg-white text-[#151515]">
@@ -58,14 +50,10 @@ export function Hero() {
             onPointerEnter={(event) => {
               if (event.pointerType !== 'touch') showBubbles()
             }}
-            onPointerLeave={(event) => {
-              if (event.pointerType !== 'touch') hideBubblesSoon()
-            }}
             onPointerDown={(event) => {
               if (event.pointerType === 'touch') showBubbles()
             }}
             onFocus={showBubbles}
-            onBlur={hideBubblesSoon}
           >
             <Collectible />
           </div>
@@ -73,10 +61,9 @@ export function Hero() {
           <nav
             aria-label={copy(language, 'Accesos a proyectos y currículum', 'Projects and CV links')}
             className={`hero-bubbles pointer-events-none absolute inset-0 z-20 ${bubblesVisible ? 'is-visible' : ''}`}
+            inert={!bubblesVisible}
             onPointerEnter={showBubbles}
-            onPointerLeave={hideBubblesSoon}
             onFocus={showBubbles}
-            onBlur={hideBubblesSoon}
           >
             <Link
               href="#selected-work"
@@ -96,6 +83,12 @@ export function Hero() {
               </a>
             )}
           </nav>
+        </div>
+        <div className="hero-scroll-prompt relative z-20 mt-5 flex justify-center pb-2 sm:mt-0">
+          <a href="#sobre-mi" className="group inline-flex min-h-11 flex-col items-center justify-center gap-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#002FA7] transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#002FA7]">
+            <span>{copy(language, 'Desliza para conocerme', 'Scroll to meet me')}</span>
+            <span aria-hidden="true" className="hero-scroll-arrow text-xl font-normal leading-none">↓</span>
+          </a>
         </div>
       </Container>
     </section>
