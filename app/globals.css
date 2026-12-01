@@ -344,3 +344,90 @@
   .hero-bubble:hover .hero-bubble-outline { animation: none; }
   .hero-bubble:hover .hero-bubble-label { transform: none; }
 }
+
+
+/* Glossy, white molded-plastic language switch. No grey track. */
+.language-plastic-switch {
+  background: linear-gradient(165deg, #fff 0%, #fff 53%, #f8faff 100%);
+  border: 1px solid #eceff4;
+  box-shadow:
+    0 2px 6px rgb(22 38 60 / .11),
+    0 7px 16px rgb(22 38 60 / .045),
+    inset 0 2px 3px rgb(255 255 255 / 1),
+    inset 0 -2px 3px rgb(64 83 120 / .09);
+}
+.language-plastic-active {
+  background: linear-gradient(155deg, #2354ce 0%, #002fa7 48%, #001d73 100%);
+  border: 1px solid rgb(255 255 255 / .2);
+  box-shadow:
+    0 2px 6px rgb(0 28 100 / .24),
+    inset 0 2px 2px rgb(255 255 255 / .32),
+    inset 0 -2px 3px rgb(0 14 67 / .22);
+}
+
+/* Two strokes become a clean cross on opening. */
+.menu-two-lines-top,
+.menu-two-lines-bottom {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: currentColor;
+  transform-origin: center;
+  transition: transform 450ms cubic-bezier(.16, 1, .3, 1), top 450ms cubic-bezier(.16, 1, .3, 1);
+}
+.menu-two-lines-top { top: 17px; }
+.menu-two-lines-bottom { top: 25px; }
+.menu-two-lines.is-open .menu-two-lines-top { top: 21px; transform: rotate(45deg); }
+.menu-two-lines.is-open .menu-two-lines-bottom { top: 21px; transform: rotate(-45deg); }
+
+/* Full viewport below header: smooth, editorial curtain and staggered type. */
+.mobile-menu-panel {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  clip-path: inset(0 0 100% 0);
+  transition:
+    clip-path 700ms cubic-bezier(.76, 0, .24, 1),
+    opacity 350ms ease,
+    visibility 0s linear 700ms;
+}
+.mobile-menu-panel.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  clip-path: inset(0 0 0 0);
+  transition:
+    clip-path 700ms cubic-bezier(.76, 0, .24, 1),
+    opacity 350ms ease,
+    visibility 0s;
+}
+.mobile-menu-item,
+.mobile-menu-intro,
+.mobile-menu-foot {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 450ms ease,
+    transform 700ms cubic-bezier(.16, 1, .3, 1);
+}
+.mobile-menu-panel.is-open .mobile-menu-item,
+.mobile-menu-panel.is-open .mobile-menu-intro,
+.mobile-menu-panel.is-open .mobile-menu-foot {
+  opacity: 1;
+  transform: translateY(0);
+}
+.mobile-menu-panel.is-open .mobile-menu-intro { transition-delay: 80ms; }
+.mobile-menu-panel.is-open .mobile-menu-foot { transition-delay: 340ms; }
+@media (prefers-reduced-motion: reduce) {
+  .menu-two-lines-top,
+  .menu-two-lines-bottom,
+  .mobile-menu-panel,
+  .mobile-menu-item,
+  .mobile-menu-intro,
+  .mobile-menu-foot,
+  .language-plastic-active {
+    transition-duration: 0.01ms !important;
+  }
+}
