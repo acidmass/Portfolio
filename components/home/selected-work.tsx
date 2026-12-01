@@ -34,9 +34,9 @@ export function SelectedWork() {
                   />
                 )}
               </div>
-              <div className="pt-4">
-                <h3 className="text-xl font-semibold tracking-tight md:text-2xl">{project.title}</h3>
-                {project.description && <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[#686868]">{project.description}</p>}
+              <div className="pt-3">
+                <h3 className="text-base font-semibold tracking-tight md:text-lg">{project.title}</h3>
+                <p className="mt-1 text-xs leading-relaxed text-[#686868]">{project.categories.slice(0, 2).join(' · ')}</p>
               </div>
             </Link>
           </li>
@@ -46,9 +46,9 @@ export function SelectedWork() {
   )
 
   return (
-    <section id="selected-work" aria-labelledby="selected-title" className="overflow-hidden bg-white py-20 text-[#171717] md:py-28">
+    <section id="selected-work" aria-labelledby="selected-title" className="overflow-hidden bg-white pb-20 pt-10 text-[#171717] md:pb-28 md:pt-12">
       <Container>
-        <h2 id="selected-title" className="mb-12 text-4xl font-medium tracking-tight md:mb-14 md:text-6xl">
+        <h2 id="selected-title" className="mb-10 text-3xl font-medium tracking-tight md:mb-12 md:text-5xl">
           {copy(language, 'Proyectos seleccionados', 'Selected work')}
         </h2>
       </Container>

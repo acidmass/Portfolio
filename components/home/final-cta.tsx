@@ -19,13 +19,13 @@ export function FinalCta() {
         <div className="md:col-span-9">
           <h2
             id="cta-title"
-            className="max-w-[950px] text-balance text-5xl font-medium leading-[1.05] tracking-tight md:text-7xl lg:text-8xl"
+            className="max-w-[950px] text-balance text-4xl font-medium leading-[1.08] tracking-tight md:text-6xl lg:text-7xl"
           >
             {copy(language, '¿Hablamos de lo que viene?', 'Shall we talk about what’s next?')}
           </h2>
           <div className="mt-12 flex flex-col gap-8 border-t border-[#dcdcdc] pt-9 sm:flex-row sm:items-end sm:justify-between md:mt-16">
             <div className="max-w-md">
-              <p className="text-lg leading-relaxed text-[#555]">
+              <p className="text-base leading-relaxed text-[#555]">
                 {copy(
                   language,
                   'Estoy abierta a oportunidades junior en diseño digital, diseño web y proyectos visuales.',

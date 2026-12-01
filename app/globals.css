@@ -207,3 +207,32 @@
   .projects-loop-track { animation: none; will-change: auto; }
   .projects-loop-picture img { transition: none; }
 }
+
+/* Skills: calm sequential reveal, no interaction required. */
+.skills-reveal-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 8px 17px;
+  border: 1px solid #dcdcdc;
+  border-radius: 9999px;
+  background: #fafafa;
+  color: #242424;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 480ms ease, transform 560ms cubic-bezier(.2,.8,.2,1);
+}
+.skills-reveal-list.is-visible .skills-reveal-pill {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .skills-reveal-pill {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

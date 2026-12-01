@@ -19,7 +19,7 @@ export function AboutTeaser() {
         <div className="md:col-span-9">
           <h2
             id="about-title"
-            className="max-w-[920px] text-balance text-4xl font-medium leading-[1.07] tracking-tight sm:text-5xl md:text-6xl lg:text-7xl"
+            className="max-w-[920px] text-balance text-3xl font-medium leading-[1.12] tracking-tight sm:text-4xl md:text-5xl lg:text-6xl"
           >
             {copy(
               language,
@@ -28,7 +28,7 @@ export function AboutTeaser() {
             )}
           </h2>
           <div className="mt-12 grid gap-8 border-t border-[#dcdcdc] pt-9 md:mt-16 md:grid-cols-9 md:gap-10">
-            <p className="max-w-xl text-lg leading-relaxed text-[#454545] md:col-span-6 md:text-xl">
+            <p className="max-w-xl text-base leading-relaxed text-[#454545] md:col-span-6 md:text-lg">
               {copy(
                 language,
                 'Mi formación en Historia del Arte y Gráfica Interactiva me ha enseñado a observar, organizar y comunicar. Hoy aplico esa mirada al diseño de interfaces, experiencias web e identidades visuales.',
