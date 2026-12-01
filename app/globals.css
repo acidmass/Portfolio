@@ -411,3 +411,25 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* User-controlled progression from the collectible to the editorial introduction. */
+.hero-scroll-prompt {
+  opacity: 0;
+  transform: translateY(8px);
+  animation: hero-scroll-prompt-appear 850ms cubic-bezier(.16, 1, .3, 1) 3s forwards;
+}
+.hero-scroll-arrow {
+  display: inline-block;
+  animation: hero-scroll-arrow-nudge 2200ms ease-in-out 4s infinite;
+}
+@keyframes hero-scroll-prompt-appear {
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes hero-scroll-arrow-nudge {
+  0%, 100% { transform: translateY(0); }
+  45% { transform: translateY(4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-scroll-prompt { animation: none; opacity: 1; transform: none; }
+  .hero-scroll-arrow { animation: none; }
+}
