@@ -13,49 +13,44 @@ export function Hero() {
 
   return (
     <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-white text-[#151515]">
-      <Container className="relative flex flex-col items-center pb-16 pt-6 text-center md:pb-24 md:pt-10">
-        <div className="relative isolate grid min-h-[min(780px,88svh)] w-full place-items-center overflow-visible sm:min-h-[min(900px,92svh)]">
-          <h1 id="hero-title" className="sr-only">{site.name}</h1>
+      <Container className="relative flex flex-col items-center pb-14 pt-10 text-center md:pb-20 md:pt-16">
+        <p className="eyebrow mb-4 text-[#002FA7]">
+          {copy(language, 'Diseño web · UI/UX · Diseño visual', 'Web design · UI/UX · Visual design')}
+        </p>
+        <h1 id="hero-title" className="max-w-4xl text-balance text-3xl font-semibold leading-tight tracking-tight sm:text-4xl md:text-5xl">
+          {copy(language, 'Soy Carmen María, diseñadora web y UI/UX junior.', 'I’m Carmen María, a junior web and UI/UX designer.')}
+        </h1>
+        <p className="mt-4 max-w-[660px] text-balance text-sm leading-relaxed text-[#515151] sm:text-base">
+          {copy(
+            language,
+            'Diseño interfaces y experiencias web y también trabajo en su implementación. Combino Figma, diseño visual y desarrollo con HTML, CSS, JavaScript y WordPress.',
+            'I design interfaces and web experiences and work on their implementation too. My practice combines Figma, visual design and development with HTML, CSS, JavaScript and WordPress.',
+          )}
+        </p>
+        <p className="mt-4 text-xs font-medium text-[#686868] md:text-sm">
+          {copy(language, 'Experiencia práctica en diseño y desarrollo web · Disponible para incorporación inmediata', 'Practical web design and development experience · Available to start immediately')}
+        </p>
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+          <Link href="#selected-work" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#002FA7] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#001F79]">
+            {copy(language, 'Ver trabajos', 'View work')} <ArrowDownRight aria-hidden="true" size={16} />
+          </Link>
+          {site.cv.available && (
+            <a href={site.cv.href} download className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#151515] px-5 py-2.5 text-sm font-semibold text-[#151515] transition-colors hover:border-[#002FA7] hover:text-[#002FA7]">
+              {copy(language, 'Descargar CV', 'Download CV')} <Download aria-hidden="true" size={16} />
+            </a>
+          )}
+        </div>
+
+        <div className="relative isolate mt-8 grid min-h-[min(520px,65svh)] w-full place-items-center overflow-visible md:mt-12 md:min-h-[min(640px,73svh)]">
           <div className="hero-marquee pointer-events-none absolute left-1/2 top-1/2 z-0 w-screen max-w-none -translate-x-1/2 -translate-y-1/2 overflow-hidden text-[#002FA7]" aria-hidden="true">
             <div className="hero-marquee-track">
               <span className="hero-marquee-copy">CARMEN MARÍA PÉREZ · UI/UX · WEB · VISUAL · </span>
               <span className="hero-marquee-copy">CARMEN MARÍA PÉREZ · UI/UX · WEB · VISUAL · </span>
             </div>
           </div>
-          <div className="relative z-10 mx-auto w-[min(92vw,63svh,660px)]">
+          <div className="relative z-10 mx-auto w-[min(80vw,52svh,490px)] md:w-[min(70vw,62svh,570px)]">
             <Collectible />
           </div>
-        </div>
-
-        <h2 className="mt-4 text-balance text-2xl font-semibold tracking-tight md:mt-6 md:text-4xl">
-          {copy(language, 'Hola, soy Carmen María', "Hi, I’m Carmen María")}
-        </h2>
-        <p className="mt-3 max-w-[620px] text-balance text-base leading-[1.45] font-medium md:mt-5 md:text-lg">
-          {copy(
-            language,
-            'Diseño interfaces, webs y experiencias visuales con una mirada editorial, atención al detalle y conocimiento de desarrollo web.',
-            'I design interfaces, websites and visual experiences with an editorial approach, attention to detail and web development expertise.'
-          )}
-        </p>
-
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3 md:mt-9">
-          <Link
-            href="#selected-work"
-            className="inline-flex min-h-12 items-center gap-3 rounded-full bg-[#002FA7] px-6 py-3 font-semibold text-white transition-colors hover:bg-[#001F79]"
-          >
-            {copy(language, 'Ver proyectos', 'Explore projects')}
-            <ArrowDownRight aria-hidden="true" size={18} />
-          </Link>
-          {site.cv.available && (
-            <a
-              href={site.cv.href}
-              download
-              className="inline-flex min-h-12 items-center gap-3 rounded-full border border-[#151515] px-6 py-3 font-semibold text-[#151515] transition-colors hover:border-[#002FA7] hover:text-[#002FA7]"
-            >
-              {copy(language, 'Descargar CV', 'Download CV')}
-              <Download aria-hidden="true" size={18} />
-            </a>
-          )}
         </div>
       </Container>
     </section>
