@@ -20,7 +20,7 @@ export function SelectedWork() {
     const update = () => {
       const cards = Array.from(element.children) as HTMLElement[]
       if (!cards.length) return
-      const x = element.scrollLeft + 1
+      const x = element.scrollLeft + cards[0].offsetLeft
       const nearest = cards.reduce((best, card, index) =>
         Math.abs(card.offsetLeft - x) <
         Math.abs(cards[best].offsetLeft - x) ? index : best, 0)
@@ -41,11 +41,12 @@ export function SelectedWork() {
     if (!element) return
     const cards = Array.from(element.children) as HTMLElement[]
     const index = Math.max(0, Math.min(cards.length - 1, active + direction))
-    cards[index]?.scrollIntoView({
-      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
-      block: 'nearest',
-      inline: 'start',
-    })
+    if (cards[index]) {
+      element.scrollTo({
+        left: cards[index].offsetLeft - cards[0].offsetLeft,
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      })
+    }
     setActive(index)
   }
 
