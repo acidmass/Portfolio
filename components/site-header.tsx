@@ -70,8 +70,8 @@ export function SiteHeader() {
                   href={item.href}
                   aria-current={isActive(item.href) ? 'page' : undefined}
                   className={cn(
-                    'border-b-2 border-transparent pb-1 text-[13px] font-bold uppercase tracking-[0.055em] text-[#090909] transition-colors hover:border-[#002FA7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4',
-                    isActive(item.href) && 'border-[#002FA7]'
+                    'relative pb-1 text-[13px] font-bold uppercase tracking-[0.055em] text-[#090909] after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-[#002FA7] after:transition-transform after:duration-300 hover:after:scale-x-100 focus-visible:after:scale-x-100 motion-reduce:after:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4',
+                    isActive(item.href) && 'after:scale-x-100'
                   )}
                 >
                   {navLabels[index]}
@@ -82,31 +82,22 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2 md:ml-8 md:gap-5">
-          <div
-            role="group"
-            aria-label={language === 'en' ? 'Language' : 'Idioma'}
-            className="language-plastic-switch relative grid h-9 w-[92px] grid-cols-2 items-center rounded-full p-1 md:h-11 md:w-[104px]"
-          >
-            <span
-              aria-hidden="true"
-              className={cn(
-                'language-plastic-active pointer-events-none absolute inset-y-1 w-[calc(50%-4px)] rounded-full transition-[left] duration-300 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none',
-                language === 'es' ? 'left-1' : 'left-1/2'
-              )}
-            />
-            {(['es', 'en'] as const).map((option: Language) => (
-              <button
-                key={option}
-                type="button"
-                aria-pressed={language === option}
-                onClick={() => setLanguage(option)}
-                className={cn(
-                  'relative z-10 inline-flex h-full items-center justify-center rounded-full text-xs font-bold tracking-wide transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 md:text-sm',
-                  language === option ? 'text-white' : 'text-[#111] hover:text-[#002FA7]'
-                )}
-              >
-                {option.toUpperCase()}
-              </button>
+          <div role="group" aria-label={language === 'en' ? 'Language' : 'Idioma'} className="inline-flex items-center gap-2">
+            {(['es', 'en'] as const).map((option: Language, index) => (
+              <span key={option} className="inline-flex items-center gap-2">
+                {index > 0 && <span aria-hidden="true" className="text-xs text-[#A3A3A3]">/</span>}
+                <button
+                  type="button"
+                  aria-pressed={language === option}
+                  onClick={() => setLanguage(option)}
+                  className={cn(
+                    'min-h-10 min-w-7 text-xs font-semibold uppercase tracking-wide transition-colors hover:text-[#002FA7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 md:text-sm',
+                    language === option ? 'text-[#002FA7]' : 'text-[#333333]'
+                  )}
+                >
+                  {option.toUpperCase()}
+                </button>
+              </span>
             ))}
           </div>
           <button
@@ -117,7 +108,7 @@ export function SiteHeader() {
             aria-controls="header-mobile-nav"
             aria-label={copy(language, open ? 'Cerrar menú' : 'Abrir menú', open ? 'Close menu' : 'Open menu')}
             className={cn(
-              'menu-two-lines relative inline-flex size-11 shrink-0 items-center justify-center rounded-full text-[#090909] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 md:hidden',
+              'menu-two-lines relative inline-flex size-11 shrink-0 items-center justify-center rounded-full text-[#002FA7] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 md:hidden',
               open && 'is-open'
             )}
           >
