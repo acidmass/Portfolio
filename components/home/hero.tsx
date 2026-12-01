@@ -26,7 +26,7 @@ export function Hero() {
 
           <nav
             aria-label={copy(language, 'Accesos a trabajos y currículum', 'Work and CV links')}
-            className="absolute bottom-1 right-0 z-20 flex flex-row items-center gap-6 text-right lg:bottom-auto lg:right-1 lg:top-1/2 lg:-translate-y-1/2 lg:flex-col lg:items-end lg:gap-6 2xl:right-8"
+            className="absolute -bottom-7 right-0 z-20 flex flex-row items-center gap-6 text-right lg:bottom-auto lg:right-1 lg:top-1/2 lg:-translate-y-1/2 lg:flex-col lg:items-end lg:gap-6 2xl:right-8"
           >
             <Link
               href="#selected-work"
