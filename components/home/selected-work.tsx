@@ -4,6 +4,7 @@ import { useLanguage } from '@/components/language-provider'
 import { copy } from '@/lib/i18n'
 import { featuredProjects } from '@/lib/projects'
 import { ProjectRevealCard } from '@/components/project-reveal-card'
+import { AtlasComingSoonCard } from '@/components/atlas-coming-soon-card'
 import { Container } from '../container'
 
 export function SelectedWork() {
@@ -20,6 +21,9 @@ export function SelectedWork() {
           />
         </li>
       ))}
+      <li className="projects-loop-item">
+        <AtlasComingSoonCard sizes="(max-width: 640px) 84vw, (max-width: 1024px) 52vw, 520px" />
+      </li>
     </ul>
   )
 

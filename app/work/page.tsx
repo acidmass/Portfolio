@@ -1,6 +1,7 @@
 import { pageMetadata } from '@/lib/page-metadata'
 import { Container } from '@/components/container'
 import { ProjectRevealCard } from '@/components/project-reveal-card'
+import { AtlasComingSoonCard } from '@/components/atlas-coming-soon-card'
 import { LocalizedText } from '@/components/localized-text'
 import { projects } from '@/lib/projects'
 
@@ -32,6 +33,9 @@ export default function WorkPage() {
               />
             </li>
           ))}
+          <li className="min-w-0">
+            <AtlasComingSoonCard sizes="(max-width: 640px) 48vw, (max-width: 1024px) 46vw, 700px" />
+          </li>
         </ol>
       </Container></div>
     </>
