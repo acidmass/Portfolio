@@ -16,7 +16,7 @@ export function SiteFooter() {
         <div className="space-y-1">
           <p className="text-base font-bold tracking-tight">{site.name}</p>
           <p className="text-sm text-muted-foreground">
-            {copy(language, site.role, 'Junior UI/UX & Visual Designer')}
+            {copy(language, site.role, 'Junior Web & UI/UX Designer')}
           </p>
         </div>
         <nav aria-label={copy(language, 'Pie de página', 'Footer')}>
