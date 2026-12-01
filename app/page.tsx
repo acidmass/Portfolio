@@ -10,9 +10,9 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <AboutTeaser />
       <SkillsReveal />
       <SelectedWork />
-      <AboutTeaser />
     </>
   )
 }
