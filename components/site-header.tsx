@@ -53,7 +53,7 @@ export function SiteHeader() {
           className="inline-flex size-10 shrink-0 items-center justify-center rounded-full transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 md:size-12"
         >
           <Image
-            src="/chrome-flower-header.svg"
+            src="/klein-flower-header.svg"
             alt=""
             width={48}
             height={48}
