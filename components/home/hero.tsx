@@ -8,21 +8,6 @@ import { useLanguage } from '@/components/language-provider'
 import { copy } from '@/lib/i18n'
 import { site } from '@/lib/site'
 
-function BubbleShape() {
-  return (
-    <svg aria-hidden="true" focusable="false" className="hero-bubble-outline" viewBox="0 0 310 160" preserveAspectRatio="none">
-      <path
-        d="M56 113 C25 95 14 67 31 44 C49 17 96 10 151 10 C220 8 275 21 291 55 C305 86 283 112 245 126 C199 144 140 144 91 127 C75 143 52 153 29 154 C46 140 54 125 56 113 Z"
-        fill="#FFFFFF"
-        stroke="#002FA7"
-        strokeWidth="5.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  )
-}
-
 export function Hero() {
   const { language } = useLanguage()
   const [bubblesVisible, setBubblesVisible] = useState(false)
@@ -46,7 +31,7 @@ export function Hero() {
             </div>
           </div>
           <div
-            className="relative z-10 mx-auto w-[min(84vw,56svh,570px)]"
+            className="relative z-10 mx-auto w-[min(88vw,62svh,620px)]"
             onPointerEnter={(event) => {
               if (event.pointerType !== 'touch') showBubbles()
             }}
@@ -69,7 +54,6 @@ export function Hero() {
               href="#selected-work"
               className="hero-bubble hero-bubble-work pointer-events-auto"
             >
-              <BubbleShape />
               <span className="hero-bubble-label">{copy(language, 'Ver proyectos', 'View projects')}</span>
             </Link>
             {site.cv.available && (
@@ -78,8 +62,7 @@ export function Hero() {
                 download
                 className="hero-bubble hero-bubble-cv pointer-events-auto"
               >
-                <BubbleShape />
-                <span className="hero-bubble-label">{copy(language, 'Descargar CV', 'Download CV')}</span>
+                  <span className="hero-bubble-label">{copy(language, 'Descargar CV', 'Download CV')}</span>
               </a>
             )}
           </nav>
