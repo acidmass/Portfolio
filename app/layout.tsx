@@ -23,8 +23,8 @@ export const metadata: Metadata = {
   description:
     'Portfolio de Carmen María Pérez, diseñadora web y UI/UX junior con experiencia práctica en diseño y desarrollo web. Proyectos, experiencia y CV.',
   icons: {
-    icon: [{ url: '/chrome-flower.svg', type: 'image/svg+xml' }],
-    shortcut: '/chrome-flower.svg',
+    icon: [{ url: '/icon', type: 'image/png', sizes: '192x192' }],
+    shortcut: '/icon',
   },
 }
 
