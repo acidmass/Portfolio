@@ -2,7 +2,6 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { useState } from 'react'
 import { useLanguage } from '@/components/language-provider'
 import { copy, localizeProject, localizeProjectMedia } from '@/lib/i18n'
 import type { Project } from '@/lib/projects'
@@ -17,16 +16,13 @@ export function ProjectRevealCard({ source, accessible = true, sizes }: Props) {
   const { language } = useLanguage()
   const project = localizeProject(source, language)
   const cover = localizeProjectMedia(project.cover, language)
-  const [touched, setTouched] = useState(false)
 
   return (
     <Link
       href={`/projects/${project.slug}`}
       tabIndex={accessible ? undefined : -1}
       aria-label={copy(language, `Ver proyecto ${project.title}`, `View project ${project.title}`)}
-      onPointerDown={(event) => { if (event.pointerType === 'touch') setTouched(true) }}
-      onPointerLeave={() => setTouched(false)}
-      className={`project-reveal group relative block aspect-square w-full overflow-hidden bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#002FA7] ${touched ? 'is-revealed' : ''}`}
+      className="project-reveal group relative block aspect-square w-full overflow-hidden bg-[#10141a] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#002FA7]"
     >
       {cover.src && (
         <Image
@@ -37,13 +33,15 @@ export function ProjectRevealCard({ source, accessible = true, sizes }: Props) {
           className={cover.fit === 'contain' ? 'object-contain' : 'object-cover'}
         />
       )}
-      <span className="project-reveal-info" aria-hidden="true">
+      <span className="project-reveal-info">
         <span className="block text-lg font-semibold leading-tight tracking-tight sm:text-2xl">
           {project.title}
         </span>
-        <span className="mt-1.5 block text-xs leading-relaxed text-white/85 sm:text-sm">
-          {project.categories.slice(0, 2).join(' · ')}
-        </span>
+        {project.description && (
+          <span className="mt-2 line-clamp-2 block text-xs leading-relaxed text-white/95 sm:line-clamp-3 sm:text-sm">
+            {project.description}
+          </span>
+        )}
       </span>
     </Link>
   )
