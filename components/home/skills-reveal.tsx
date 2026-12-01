@@ -50,13 +50,13 @@ export function SkillsReveal() {
             {copy(language, 'Qué hago', 'What I do')}
           </p>
           <h2 id="skills-title" className="text-balance text-3xl font-medium leading-tight tracking-tight md:text-5xl">
-            {copy(language, 'Diseño digital con intención.', 'Thoughtful digital design.')}
+            {copy(language, 'Del diseño a la implementación.', 'From design to implementation.')}
           </h2>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#555] md:text-base">
             {copy(
               language,
-              'Combino diseño visual, experiencia de usuario y desarrollo web para crear interfaces claras y proyectos digitales con personalidad.',
-              'I combine visual design, user experience and web development to create clear interfaces and digital projects with character.',
+              'Trabajo entre el diseño de interfaces, la identidad visual y el desarrollo web. Estas son las herramientas y capacidades que aplico en mis proyectos y experiencia profesional.',
+              'I work across interface design, visual identity and web development. These are the tools and skills I apply in projects and professional work.',
             )}
           </p>
         </div>
