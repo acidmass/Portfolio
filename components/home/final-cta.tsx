@@ -21,15 +21,15 @@ export function FinalCta() {
             id="cta-title"
             className="max-w-[950px] text-balance text-4xl font-medium leading-[1.08] tracking-tight md:text-6xl lg:text-7xl"
           >
-            {copy(language, '¿Hablamos de lo que viene?', 'Shall we talk about what’s next?')}
+            {copy(language, '¿Buscas una diseñadora para tu equipo?', 'Looking for a designer to join your team?')}
           </h2>
           <div className="mt-12 flex flex-col gap-8 border-t border-[#dcdcdc] pt-9 sm:flex-row sm:items-end sm:justify-between md:mt-16">
             <div className="max-w-md">
               <p className="text-base leading-relaxed text-[#555]">
                 {copy(
                   language,
-                  'Estoy abierta a oportunidades junior en diseño digital, diseño web y proyectos visuales.',
-                  'I’m open to junior opportunities in digital design, web design and visual projects.'
+                  'Estoy disponible para incorporarme a puestos junior de diseño web, UI/UX o diseño visual. Si mi perfil encaja con tu equipo, estaré encantada de conversar.',
+                  'I’m available for junior web design, UI/UX or visual design roles. If my profile fits your team, I’d be glad to talk.',
                 )}
               </p>
               <a href={`mailto:${site.email}`} className="mt-5 inline-block break-all text-base font-medium underline decoration-[#002FA7] underline-offset-4 hover:text-[#002FA7]">
@@ -37,7 +37,7 @@ export function FinalCta() {
               </a>
             </div>
             <Link href="/contact" className="group inline-flex min-h-12 items-center gap-3 self-start rounded-full bg-[#002FA7] px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-[#001f79] sm:self-auto">
-              {copy(language, 'Contactar', 'Get in touch')}
+              {copy(language, 'Escribirme', 'Email me')}
               <ArrowUpRight aria-hidden="true" size={18} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
           </div>
