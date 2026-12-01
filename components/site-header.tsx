@@ -4,7 +4,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
-import { ArrowUpRight, Menu, X } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import { useLanguage } from '@/components/language-provider'
 import { copy, type Language } from '@/lib/i18n'
 import { navigation, site } from '@/lib/site'
@@ -13,136 +13,127 @@ import { Container } from './container'
 
 export function SiteHeader() {
   const pathname = usePathname()
-  const modal = useRef<HTMLDialogElement>(null)
+  const header = useRef<HTMLElement>(null)
   const [open, setOpen] = useState(false)
   const { language, setLanguage } = useLanguage()
   const navLabels = language === 'en' ? ['Work', 'About', 'Contact'] : ['Proyectos', 'Sobre mí', 'Contacto']
+  const isActive = (href: string) => pathname === href || (href === '/work' && pathname.startsWith('/projects'))
 
   useEffect(() => {
-    const dialog = modal.current
-    if (!open || !dialog) return
-    dialog.showModal()
-    const previous = document.documentElement.style.overflow
-    document.documentElement.style.overflow = 'hidden'
-    const desktop = window.matchMedia('(min-width: 64rem)')
-    const close = () => setOpen(false)
-    desktop.addEventListener('change', close)
-    window.addEventListener('popstate', close)
+    if (!open) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpen(false)
+    }
+    const onPointerDown = (event: PointerEvent) => {
+      if (event.target instanceof Node && !header.current?.contains(event.target)) setOpen(false)
+    }
+    const desktop = window.matchMedia('(min-width: 48rem)')
+    const onDesktop = () => { if (desktop.matches) setOpen(false) }
+    window.addEventListener('keydown', onKeyDown)
+    document.addEventListener('pointerdown', onPointerDown)
+    desktop.addEventListener('change', onDesktop)
     return () => {
-      desktop.removeEventListener('change', close)
-      window.removeEventListener('popstate', close)
-      document.documentElement.style.overflow = previous
-      dialog.close()
+      window.removeEventListener('keydown', onKeyDown)
+      document.removeEventListener('pointerdown', onPointerDown)
+      desktop.removeEventListener('change', onDesktop)
     }
   }, [open])
 
-  const isActive = (href: string) => pathname === href || (href === '/work' && pathname.startsWith('/projects'))
-
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-background/90 text-foreground backdrop-blur-md">
-      <Container className="flex h-[4.5rem] items-center justify-between md:h-20">
+    <header ref={header} className="sticky top-0 z-50 border-b border-line bg-background/95 text-foreground backdrop-blur-md">
+      <Container className="flex h-[4.25rem] items-center justify-between gap-5 md:h-[4.75rem]">
         <Link
           href="/"
           onClick={() => setOpen(false)}
           aria-label={copy(language, `${site.name} · Ir al inicio`, `${site.name} · Go to homepage`)}
-          className="inline-flex size-12 shrink-0 items-center justify-center rounded-xl transition-transform duration-200 hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 md:size-14"
+          className="inline-flex size-12 shrink-0 items-center justify-center rounded-full transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
         >
           <Image
             src="/icon.svg"
             alt=""
-            width={56}
-            height={56}
+            width={48}
+            height={48}
             priority
             className="size-full object-contain"
           />
         </Link>
 
-        <nav aria-label={language === 'en' ? 'Primary' : 'Principal'} className="hidden lg:block">
-          <ul className="flex items-center gap-8 lg:gap-10">
-            {navigation.map((item) => (
+        <nav aria-label={language === 'en' ? 'Primary navigation' : 'Navegación principal'} className="ml-auto hidden md:block">
+          <ul className="flex items-center gap-6 lg:gap-9">
+            {navigation.map((item, index) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
                   aria-current={isActive(item.href) ? 'page' : undefined}
-                  className={cn('rounded-full px-4 py-2 text-sm transition-colors hover:bg-secondary', isActive(item.href) && 'bg-foreground text-background hover:bg-foreground')}
+                  className={cn(
+                    'border-b border-transparent pb-1 text-sm font-medium transition-colors hover:border-current focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4',
+                    isActive(item.href) && 'border-current'
+                  )}
                 >
-                  {navLabels[navigation.indexOf(item)]}
+                  {navLabels[index]}
                 </Link>
               </li>
             ))}
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2 sm:gap-3">
-          <div role="group" aria-label={language === 'en' ? 'Language' : 'Idioma'} className="flex rounded-full border border-line p-1">
-            {(['es', 'en'] as const).map((option: Language) => (
-              <button
-                key={option}
-                type="button"
-                aria-pressed={language === option}
-                onClick={() => setLanguage(option)}
-                className={`rounded-full px-2.5 py-1 text-[10px] font-semibold transition-colors ${language === option ? 'bg-foreground text-background' : 'text-muted-foreground hover:text-foreground'}`}
-              >
-                {option.toUpperCase()}
-              </button>
+        <div className="flex shrink-0 items-center gap-3 md:ml-5 md:gap-5">
+          <div role="group" aria-label={language === 'en' ? 'Language' : 'Idioma'} className="inline-flex items-center gap-1 text-xs">
+            {(['es', 'en'] as const).map((option: Language, index) => (
+              <span key={option} className="inline-flex items-center gap-1">
+                {index > 0 && <span aria-hidden="true" className="text-muted-foreground">/</span>}
+                <button
+                  type="button"
+                  aria-pressed={language === option}
+                  onClick={() => setLanguage(option)}
+                  className={cn(
+                    'min-h-11 min-w-8 px-1 transition-colors hover:text-brand focus-visible:outline focus-visible:outline-2',
+                    language === option ? 'font-bold text-foreground' : 'font-normal text-muted-foreground'
+                  )}
+                >
+                  {option.toUpperCase()}
+                </button>
+              </span>
             ))}
           </div>
-          <Link
-            href="/contact"
-            aria-label={copy(language, 'Ir a contacto', 'Go to contact')}
-            className="hidden size-10 items-center justify-center rounded-full bg-brand transition-transform hover:rotate-45 sm:flex"
-          >
-            <ArrowUpRight aria-hidden size={18} />
-          </Link>
           <button
             type="button"
-            onClick={() => setOpen((v) => !v)}
+            onClick={() => setOpen(value => !value)}
             aria-expanded={open}
-            aria-controls="mobile-menu"
-            className="flex size-10 items-center justify-center rounded-full bg-foreground text-background transition-transform hover:rotate-6 lg:hidden"
+            aria-controls="header-mobile-nav"
+            aria-label={copy(language, open ? 'Cerrar menú' : 'Abrir menú', open ? 'Close menu' : 'Open menu')}
+            className="inline-flex size-11 items-center justify-center rounded-full border border-line transition-colors hover:bg-secondary focus-visible:outline focus-visible:outline-2 md:hidden"
           >
-            <span className="sr-only">{open ? (language === 'en' ? 'Close menu' : 'Cerrar menú') : language === 'en' ? 'Open menu' : 'Abrir menú'}</span>
-            {open ? <X aria-hidden size={18} /> : <Menu aria-hidden size={18} />}
+            {open ? <X aria-hidden="true" size={20} /> : <Menu aria-hidden="true" size={20} />}
           </button>
         </div>
       </Container>
 
-      <dialog
-        ref={modal}
-        aria-label={copy(language, 'Navegación', 'Navigation')}
-        onCancel={() => setOpen(false)}
-        id="mobile-menu"
-        className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-background text-foreground"
-      >
-        <Container className="flex h-full flex-col justify-between pb-10 pt-8">
-          <button type="button" className="mb-5 flex min-h-11 items-center gap-2 self-end" onClick={() => setOpen(false)}>
-            {copy(language, 'Cerrar menú', 'Close menu')} <X aria-hidden size={20} />
-          </button>
-          <nav aria-label={language === 'en' ? 'Mobile' : 'Móvil'}>
-            <ul>
-              {navigation.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    onClick={() => setOpen(false)}
-                    aria-current={isActive(item.href) ? 'page' : undefined}
-                    className={cn(
-                      'flex items-baseline justify-between border-b border-line py-5 text-4xl font-semibold',
-                      isActive(item.href) && 'text-muted-foreground',
-                    )}
-                  >
-                    {navLabels[navigation.indexOf(item)]}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <div className="space-y-1 text-sm text-muted-foreground">
-            <p>{copy(language, site.location, 'Murcia · Spain')}</p>
-            <p>{copy(language, site.availability, 'Available for junior opportunities')}</p>
-          </div>
-        </Container>
-      </dialog>
+      {open && (
+        <nav
+          id="header-mobile-nav"
+          aria-label={language === 'en' ? 'Mobile navigation' : 'Navegación móvil'}
+          className="absolute right-5 top-full w-[min(20rem,calc(100vw-2.5rem))] rounded-b-2xl border border-line bg-background p-3 shadow-lg md:hidden"
+        >
+          <ul>
+            {navigation.map((item, index) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  aria-current={isActive(item.href) ? 'page' : undefined}
+                  onClick={() => setOpen(false)}
+                  className={cn(
+                    'flex min-h-12 items-center rounded-lg px-4 text-base font-medium transition-colors hover:bg-secondary focus-visible:outline focus-visible:outline-2',
+                    isActive(item.href) && 'bg-secondary'
+                  )}
+                >
+                  {navLabels[index]}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
     </header>
   )
 }

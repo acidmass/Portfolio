@@ -14,9 +14,9 @@ export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-white text-[#151515]">
       <Container className="relative flex flex-col items-center pb-14 pt-2 text-center md:pb-24 md:pt-6">
-        <div className="relative isolate grid min-h-[min(760px,85svh)] w-full place-items-center overflow-hidden sm:min-h-[min(880px,90svh)] lg:min-h-[min(940px,94svh)]">
+        <div className="relative isolate grid min-h-[min(760px,85svh)] w-full place-items-center overflow-visible sm:min-h-[min(880px,90svh)] lg:min-h-[min(940px,94svh)]">
           <h1 id="hero-title" className="sr-only">{site.name}</h1>
-          <div className="hero-marquee pointer-events-none absolute inset-x-0 top-1/2 z-0 -translate-y-1/2 overflow-hidden text-[#002FA7]" aria-hidden="true">
+          <div className="hero-marquee pointer-events-none absolute left-1/2 top-1/2 z-0 w-screen -translate-x-1/2 -translate-y-1/2 overflow-hidden text-[#002FA7]" aria-hidden="true">
             <div className="hero-marquee-track">
               <span className="hero-marquee-copy">CARMEN MARÍA PÉREZ · UI/UX · WEB · VISUAL · </span>
               <span className="hero-marquee-copy">CARMEN MARÍA PÉREZ · UI/UX · WEB · VISUAL · </span>
@@ -30,7 +30,10 @@ export function Hero() {
           </span>
         </div>
 
-        <p className="mt-4 max-w-[620px] text-balance text-lg leading-[1.35] font-medium md:mt-6 md:text-xl">
+        <h2 className="mt-4 text-balance text-3xl font-semibold tracking-tight md:mt-6 md:text-5xl">
+          {copy(language, 'Hola, soy Carmen María', "Hi, I’m Carmen María")}
+        </h2>
+        <p className="mt-3 max-w-[620px] text-balance text-lg leading-[1.35] font-medium md:mt-5 md:text-xl">
           {copy(
             language,
             'Diseño interfaces, webs y experiencias visuales con una mirada editorial, atención al detalle y conocimiento de desarrollo web.',
