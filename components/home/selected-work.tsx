@@ -36,7 +36,6 @@ export function SelectedWork() {
               </div>
               <div className="pt-4">
                 <h3 className="text-xl font-semibold tracking-tight md:text-2xl">{project.title}</h3>
-                <p className="mt-1 text-xs font-medium text-[#686868] md:text-sm">{project.categories.slice(0, 2).join(' · ')}</p>
                 {project.description && <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[#686868]">{project.description}</p>}
               </div>
             </Link>
@@ -59,11 +58,13 @@ export function SelectedWork() {
             {projectCards(true, 0)}
             {projectCards(false, 1)}
             {projectCards(false, 2)}
+            {projectCards(false, 3)}
           </div>
           <div className="projects-loop-half" aria-hidden="true" inert>
-            {projectCards(false, 3)}
             {projectCards(false, 4)}
             {projectCards(false, 5)}
+            {projectCards(false, 6)}
+            {projectCards(false, 7)}
           </div>
         </div>
       </div>
