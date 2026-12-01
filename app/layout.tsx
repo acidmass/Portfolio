@@ -1,14 +1,18 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import localFont from 'next/font/local'
+import { Poppins } from 'next/font/google'
 import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
 import { LanguageProvider } from '@/components/language-provider'
 import { LocalizedText } from '@/components/localized-text'
 import './globals.css'
 
-const bodyFont = localFont({ src: './fonts/dm-sans-latin-wght-normal.woff2', variable: '--font-body', weight: '100 1000', display: 'swap' })
-const displayFont = localFont({ src: './fonts/archivo-narrow-latin-wght-normal.woff2', variable: '--font-display', weight: '400 700', display: 'swap' })
+const poppins = Poppins({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  display: 'swap',
+  variable: '--font-body',
+})
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://carmenmariaperez.com"),
@@ -31,7 +35,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es" className={`${bodyFont.variable} ${displayFont.variable}`}>
+    <html lang="es" className={poppins.variable}>
       <body id="top" className="antialiased">
         <LanguageProvider>
           <a
