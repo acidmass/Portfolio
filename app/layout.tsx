@@ -17,11 +17,11 @@ const poppins = Poppins({
 export const metadata: Metadata = {
   metadataBase: new URL("https://carmenmariaperez.com"),
   title: {
-    default: 'Carmen María Pérez — Diseñadora UI/UX & Visual',
+    default: 'Carmen María Pérez — Diseñadora web y UI/UX junior',
     template: '%s — Carmen María Pérez',
   },
   description:
-    'Portfolio de Carmen María Pérez, diseñadora junior UI/UX & Visual especializada en diseño web, producto digital y sistemas visuales. Murcia, España.',
+    'Portfolio de Carmen María Pérez, diseñadora web y UI/UX junior con experiencia práctica en diseño y desarrollo web. Proyectos, experiencia y CV.',
   icons: {
     icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
     shortcut: '/icon.svg',
