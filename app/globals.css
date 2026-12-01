@@ -253,3 +253,76 @@
     transition: none;
   }
 }
+
+/* Floating speech-bubble links orbit the collectible without changing the model. */
+.hero-bubble {
+  position: absolute;
+  display: inline-flex;
+  min-height: 46px;
+  max-width: 46vw;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 19px;
+  border-radius: 20px 20px 6px 20px;
+  background: #002fa7;
+  color: #fff;
+  box-shadow: 0 12px 30px rgb(0 47 167 / .18);
+  font-size: .8125rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  opacity: 0;
+  transform: translateY(18px) scale(.93);
+  animation: hero-bubble-enter 750ms cubic-bezier(.2,.8,.2,1) forwards;
+  transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+.hero-bubble::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  bottom: -5px;
+  right: 12px;
+  background: #002fa7;
+  transform: rotate(45deg);
+  border-radius: 0 0 3px 0;
+  transition: background-color 200ms ease;
+}
+.hero-bubble:hover,
+.hero-bubble:focus-visible {
+  background: #001f79;
+  box-shadow: 0 15px 34px rgb(0 47 167 / .25);
+}
+.hero-bubble:hover::after,
+.hero-bubble:focus-visible::after { background: #001f79; }
+.hero-bubble:focus-visible { outline: 3px solid #002fa7; outline-offset: 4px; }
+.hero-bubble-work {
+  left: 2%;
+  top: 26%;
+  animation-delay: 180ms;
+}
+.hero-bubble-cv {
+  right: 2%;
+  bottom: 25%;
+  border-radius: 20px 20px 20px 6px;
+  animation-delay: 480ms;
+}
+.hero-bubble-cv::after { right: auto; left: 12px; }
+@keyframes hero-bubble-enter {
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (max-width: 767px) {
+  .hero-bubble {
+    min-height: 42px;
+    max-width: 48vw;
+    padding: 10px 13px;
+    font-size: .75rem;
+    box-shadow: 0 7px 22px rgb(0 47 167 / .15);
+  }
+  .hero-bubble-work { top: auto; left: 0; bottom: 8%; }
+  .hero-bubble-cv { right: 0; bottom: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-bubble { animation: none; opacity: 1; transform: none; transition: none; }
+}

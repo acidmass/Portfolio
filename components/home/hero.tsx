@@ -25,20 +25,20 @@ export function Hero() {
           </div>
 
           <nav
-            aria-label={copy(language, 'Accesos a trabajos y currículum', 'Work and CV links')}
-            className="absolute -bottom-7 right-0 z-20 flex flex-row items-center gap-6 text-right lg:bottom-auto lg:right-1 lg:top-1/2 lg:-translate-y-1/2 lg:flex-col lg:items-end lg:gap-6 2xl:right-8"
+            aria-label={copy(language, 'Accesos a proyectos y currículum', 'Projects and CV links')}
+            className="hero-bubbles pointer-events-none absolute inset-0 z-20"
           >
             <Link
               href="#selected-work"
-              className="border-b border-[#171717] pb-1 text-xs font-semibold tracking-tight transition-colors hover:border-[#002FA7] hover:text-[#002FA7] focus-visible:outline-[#002FA7] sm:text-sm"
+              className="hero-bubble hero-bubble-work pointer-events-auto"
             >
-              {copy(language, 'Ver trabajos', 'View work')}
+              {copy(language, 'Ver proyectos', 'View projects')}
             </Link>
             {site.cv.available && (
               <a
                 href={site.cv.href}
                 download
-                className="border-b border-[#171717] pb-1 text-xs font-semibold tracking-tight transition-colors hover:border-[#002FA7] hover:text-[#002FA7] focus-visible:outline-[#002FA7] sm:text-sm"
+                className="hero-bubble hero-bubble-cv pointer-events-auto"
               >
                 {copy(language, 'Descargar CV', 'Download CV')}
               </a>
