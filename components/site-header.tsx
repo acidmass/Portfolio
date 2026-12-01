@@ -40,12 +40,12 @@ export function SiteHeader() {
 
   return (
     <header ref={header} className="sticky top-0 z-50 border-b border-line bg-background/95 text-foreground backdrop-blur-md">
-      <div className="mx-auto flex h-[4.25rem] w-full items-center justify-between gap-5 px-5 sm:px-7 md:h-[4.75rem] lg:px-10 2xl:px-14">
+      <div className="mx-auto flex h-[3.75rem] w-full items-center justify-between gap-3 px-4 sm:px-7 md:h-[4.75rem] md:gap-5 lg:px-10 2xl:px-14">
         <Link
           href="/"
           onClick={() => setOpen(false)}
           aria-label={copy(language, `${site.name} · Ir al inicio`, `${site.name} · Go to homepage`)}
-          className="inline-flex size-12 shrink-0 items-center justify-center rounded-full transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+          className="inline-flex size-10 shrink-0 items-center justify-center rounded-full md:size-12 transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
         >
           <Image
             src="/icon.svg"
@@ -76,8 +76,8 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <div className="flex shrink-0 items-center gap-3 md:ml-8 md:gap-5">
-          <div role="group" aria-label={language === 'en' ? 'Language' : 'Idioma'} className="relative grid h-11 w-[104px] grid-cols-2 items-center rounded-full border border-line bg-secondary p-1">
+        <div className="flex shrink-0 items-center gap-2 md:ml-8 md:gap-5">
+          <div role="group" aria-label={language === 'en' ? 'Language' : 'Idioma'} className="relative grid h-9 w-[92px] grid-cols-2 items-center rounded-full border border-line bg-secondary p-1 md:h-11 md:w-[104px]">
             <span
               aria-hidden="true"
               className={cn(
@@ -106,9 +106,9 @@ export function SiteHeader() {
             aria-expanded={open}
             aria-controls="header-mobile-nav"
             aria-label={copy(language, open ? 'Cerrar menú' : 'Abrir menú', open ? 'Close menu' : 'Open menu')}
-            className="inline-flex size-11 items-center justify-center rounded-full border border-line transition-colors hover:bg-secondary focus-visible:outline focus-visible:outline-2 md:hidden"
+            className="inline-flex size-10 items-center justify-center rounded-full border border-line transition-colors hover:bg-secondary focus-visible:outline focus-visible:outline-2 md:hidden"
           >
-            {open ? <X aria-hidden="true" size={20} /> : <Menu aria-hidden="true" size={20} />}
+            {open ? <X aria-hidden="true" size={18} /> : <Menu aria-hidden="true" size={18} />}
           </button>
         </div>
       </div>
