@@ -22,7 +22,7 @@ export default function WorkPage() {
           </p>
         </Container>
       </section>
-      <Container className="py-8 md:py-12">
+      <div className="bg-[var(--portfolio-soft)]"><Container className="py-8 md:py-12">
         <ol className="grid grid-cols-2 gap-2.5 sm:gap-4 lg:gap-6">
           {projects.map((project) => (
             <li key={project.slug} className="min-w-0">
@@ -33,7 +33,7 @@ export default function WorkPage() {
             </li>
           ))}
         </ol>
-      </Container>
+      </Container></div>
     </>
   )
 }
