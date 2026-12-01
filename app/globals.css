@@ -254,75 +254,85 @@
   }
 }
 
-/* Floating speech-bubble links orbit the collectible without changing the model. */
+/* Refined, softly appearing bubble actions around the collectible. */
 .hero-bubble {
   position: absolute;
   display: inline-flex;
-  min-height: 46px;
+  min-height: 48px;
   max-width: 46vw;
   align-items: center;
   justify-content: center;
-  padding: 12px 19px;
-  border-radius: 20px 20px 6px 20px;
+  padding: 12px 21px;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 999px;
   background: #002fa7;
   color: #fff;
-  box-shadow: 0 12px 30px rgb(0 47 167 / .18);
+  box-shadow: 0 8px 26px rgb(0 47 167 / .12);
   font-size: .8125rem;
   font-weight: 600;
   line-height: 1.25;
   text-align: center;
   text-decoration: none;
   opacity: 0;
-  transform: translateY(18px) scale(.93);
-  animation: hero-bubble-enter 750ms cubic-bezier(.2,.8,.2,1) forwards;
-  transition: background-color 200ms ease, box-shadow 200ms ease;
+  transform: translate3d(0, 10px, 0) scale(.975);
+  filter: blur(3px);
+  animation: hero-bubble-enter 1300ms cubic-bezier(.16,1,.3,1) both;
+  transition: background-color 280ms ease, box-shadow 280ms ease;
 }
 .hero-bubble::after {
   content: '';
   position: absolute;
-  width: 12px;
-  height: 12px;
+  z-index: -1;
+  width: 15px;
+  height: 15px;
+  right: 19px;
   bottom: -5px;
-  right: 12px;
+  border-radius: 4px 2px 11px 2px;
   background: #002fa7;
-  transform: rotate(45deg);
-  border-radius: 0 0 3px 0;
-  transition: background-color 200ms ease;
+  transform: rotate(38deg);
+  transition: background-color 280ms ease;
 }
 .hero-bubble:hover,
 .hero-bubble:focus-visible {
   background: #001f79;
-  box-shadow: 0 15px 34px rgb(0 47 167 / .25);
+  box-shadow: 0 10px 30px rgb(0 47 167 / .2);
 }
 .hero-bubble:hover::after,
 .hero-bubble:focus-visible::after { background: #001f79; }
 .hero-bubble:focus-visible { outline: 3px solid #002fa7; outline-offset: 4px; }
 .hero-bubble-work {
-  left: 2%;
-  top: 26%;
-  animation-delay: 180ms;
+  left: 3%;
+  top: 28%;
+  animation-delay: 400ms;
 }
 .hero-bubble-cv {
-  right: 2%;
-  bottom: 25%;
-  border-radius: 20px 20px 20px 6px;
-  animation-delay: 480ms;
+  right: 3%;
+  bottom: 28%;
+  animation-delay: 830ms;
 }
-.hero-bubble-cv::after { right: auto; left: 12px; }
+.hero-bubble-cv::after { right: auto; left: 19px; transform: rotate(52deg); }
 @keyframes hero-bubble-enter {
-  to { opacity: 1; transform: translateY(0) scale(1); }
+  0% { opacity: 0; transform: translate3d(0, 10px, 0) scale(.975); filter: blur(3px); }
+  65% { filter: blur(0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); filter: blur(0); }
 }
 @media (max-width: 767px) {
   .hero-bubble {
-    min-height: 42px;
-    max-width: 48vw;
-    padding: 10px 13px;
+    min-height: 43px;
+    max-width: 46vw;
+    padding: 10px 15px;
     font-size: .75rem;
-    box-shadow: 0 7px 22px rgb(0 47 167 / .15);
+    box-shadow: 0 6px 20px rgb(0 47 167 / .12);
   }
-  .hero-bubble-work { top: auto; left: 0; bottom: 8%; }
-  .hero-bubble-cv { right: 0; bottom: 0; }
+  .hero-bubble-work { top: auto; left: 0; bottom: 10%; }
+  .hero-bubble-cv { right: 0; bottom: 1%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-bubble { animation: none; opacity: 1; transform: none; transition: none; }
+  .hero-bubble {
+    animation: none;
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none;
+  }
 }
