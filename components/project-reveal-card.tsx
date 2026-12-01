@@ -34,7 +34,7 @@ export function ProjectRevealCard({ source, accessible = true, sizes }: Props) {
       tabIndex={accessible ? undefined : -1}
       aria-label={copy(language, `Ver proyecto ${project.title}`, `View project ${project.title}`)}
       onClick={accessible ? handleClick : undefined}
-      className={`project-reveal group relative block aspect-square w-full overflow-hidden bg-[#ededed] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#002FA7] ${revealed ? 'is-revealed' : ''}`}
+      className={`project-reveal group relative block aspect-square w-full overflow-hidden bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#002FA7] ${revealed ? 'is-revealed' : ''}`}
     >
       {cover.src && (
         <Image

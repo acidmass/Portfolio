@@ -24,7 +24,7 @@ export function SelectedWork() {
   )
 
   return (
-    <section id="selected-work" aria-labelledby="selected-title" className="overflow-hidden bg-white pb-20 pt-10 text-[#171717] md:pb-28 md:pt-12">
+    <section id="selected-work" aria-labelledby="selected-title" className="overflow-hidden bg-[var(--portfolio-soft)] pb-20 pt-14 text-[var(--portfolio-ink)] md:pb-28 md:pt-20">
       <Container>
         <h2 id="selected-title" className="mb-9 text-3xl font-medium tracking-tight md:mb-12 md:text-5xl">
           {copy(language, 'Proyectos seleccionados', 'Selected work')}
