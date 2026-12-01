@@ -40,6 +40,7 @@
 :root {
   color-scheme: light;
   --background: #ffffff;
+  /* Color roles: vivid brand blocks, calm gallery canvas, high-contrast ink. */
   --portfolio-soft: #F0F3FF;
   --portfolio-ink: #171717;
   --portfolio-blue: #002FA7;
@@ -192,7 +193,7 @@
   justify-content: flex-end;
   padding: clamp(16px, 3vw, 34px);
   color: #fff;
-  background: linear-gradient(180deg,rgba(0,0,0,0) 38%,rgba(0,0,0,.78) 100%);
+  background: linear-gradient(180deg,rgba(7,29,95,0) 38%,rgba(7,29,95,.92) 100%);
   opacity: 0;
   transform: translateY(8px);
   pointer-events: none;
