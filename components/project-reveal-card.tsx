@@ -2,6 +2,7 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
+import { useState } from 'react'
 import { useLanguage } from '@/components/language-provider'
 import { copy, localizeProject, localizeProjectMedia } from '@/lib/i18n'
 import type { Project } from '@/lib/projects'
@@ -16,13 +17,16 @@ export function ProjectRevealCard({ source, accessible = true, sizes }: Props) {
   const { language } = useLanguage()
   const project = localizeProject(source, language)
   const cover = localizeProjectMedia(project.cover, language)
+  const [touched, setTouched] = useState(false)
 
   return (
     <Link
       href={`/projects/${project.slug}`}
       tabIndex={accessible ? undefined : -1}
       aria-label={copy(language, `Ver proyecto ${project.title}`, `View project ${project.title}`)}
-      className={`project-reveal group relative block aspect-square w-full overflow-hidden bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#002FA7]`}
+      onPointerDown={(event) => { if (event.pointerType === 'touch') setTouched(true) }}
+      onPointerLeave={() => setTouched(false)}
+      className={`project-reveal group relative block aspect-square w-full overflow-hidden bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#002FA7] ${touched ? 'is-revealed' : ''}`}
     >
       {cover.src && (
         <Image
