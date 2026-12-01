@@ -49,8 +49,13 @@ export function InteractiveName() {
         onPointerLeave={(event) => {
           if (event.pointerType === 'mouse' || event.pointerType === 'pen') setPortraitVisible(false)
         }}
-        onClick={() => setPortraitVisible((value) => !value)}
-        onFocus={() => setPortraitVisible(true)}
+        onClick={() => {
+          if (window.matchMedia('(hover: hover)').matches) setPortraitVisible(true)
+          else setPortraitVisible((value) => !value)
+        }}
+        onFocus={(event) => {
+          if (event.currentTarget.matches(':focus-visible')) setPortraitVisible(true)
+        }}
         onBlur={(event) => {
           if (event.relatedTarget && ref.current?.contains(event.relatedTarget as Node)) return
           if (!window.matchMedia('(hover: none)').matches) setPortraitVisible(false)
