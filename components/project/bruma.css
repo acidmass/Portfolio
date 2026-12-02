@@ -1,0 +1,104 @@
+.bruma {
+  --bruma-black: #000;
+  --bruma-green: #80ff00;
+  --bruma-pink: #ff237a;
+  --bruma-header: 3.75rem;
+  --bruma-window: calc(100svh - var(--bruma-header));
+  isolation: isolate;
+  background: var(--bruma-black);
+  color: #f6f6f6;
+}
+
+.bruma-panel {
+  background: var(--bruma-black);
+  color: #f6f6f6;
+  min-height: var(--bruma-window);
+  border-top: 1px solid currentColor;
+}
+
+.bruma-panel[data-tone="green"] {
+  background: var(--bruma-green);
+  color: var(--bruma-black);
+}
+
+.bruma-panel[data-tone="pink"] {
+  background: var(--bruma-pink);
+  color: var(--bruma-black);
+}
+
+.bruma h1, .bruma h2, .bruma h3 {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.bruma-display {
+  font-size: clamp(2.8rem, 8.3vw, 8.5rem);
+  line-height: .91;
+  letter-spacing: -.075em;
+  text-wrap: balance;
+}
+
+.bruma-meta {
+  font: 600 .75rem/1.5 ui-monospace, monospace;
+  letter-spacing: .085em;
+  text-transform: uppercase;
+}
+
+.bruma-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.bruma-samples img {
+  width: 100%;
+  height: 5rem;
+  object-fit: contain;
+}
+
+@media (min-width: 48rem) {
+  .bruma { --bruma-header: 4.75rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bruma-panel[data-measured] {
+    position: sticky;
+    top: min(var(--bruma-header), calc(100svh - var(--bruma-panel-height)));
+  }
+}
+
+@media (max-height: 28rem), print {
+  .bruma-panel[data-measured] { position: relative; top: auto; }
+}
+.bruma-wrap {
+  width: min(100%, 94rem);
+  margin-inline: auto;
+  padding: clamp(2.75rem, 7vw, 8rem) clamp(1.25rem, 6vw, 7rem);
+}
+
+.bruma-hero { border-top: 0; }
+
+.bruma-hero-grid {
+  padding-block: clamp(2.5rem, 5vw, 6rem);
+}
+
+.bruma-lead {
+  max-width: 62ch;
+  font-size: clamp(1.05rem, 1.65vw, 1.45rem);
+  line-height: 1.5;
+}
+
+.bruma-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+
+.bruma summary:focus-visible { outline-offset: -3px; }
+
+.bruma-panel:has(:focus-visible) {
+  position: relative;
+  top: auto;
+}

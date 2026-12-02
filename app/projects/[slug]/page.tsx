@@ -1,6 +1,7 @@
 import { pageMetadata } from '@/lib/page-metadata'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { BrumaCaseStudy } from '@/components/project/bruma-case-study'
 import { NextProject, ProjectBody, ProjectHero, ProjectOverview } from '@/components/project/project-sections'
 import { getNextProject, getProject, projects } from '@/lib/projects'
 
@@ -24,11 +25,17 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <article>
-      <ProjectHero project={project} />
-      <div className="mt-16 md:mt-24">
-        <ProjectOverview project={project} />
-        <ProjectBody project={project} />
-      </div>
+      {slug === 'bruma' ? (
+        <BrumaCaseStudy project={project} />
+      ) : (
+        <>
+          <ProjectHero project={project} />
+          <div className="mt-16 md:mt-24">
+            <ProjectOverview project={project} />
+            <ProjectBody project={project} />
+          </div>
+        </>
+      )}
       <NextProject project={getNextProject(slug)} />
     </article>
   )
