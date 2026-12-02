@@ -31,10 +31,12 @@
 }
 
 .bruma-display {
-  font-size: clamp(2.8rem, 8.3vw, 8.5rem);
+  font-size: clamp(2.35rem, 8.3vw, 8.5rem);
   line-height: .91;
   letter-spacing: -.075em;
   text-wrap: balance;
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 
 .bruma-meta {
