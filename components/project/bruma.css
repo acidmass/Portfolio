@@ -104,3 +104,37 @@
   position: relative;
   top: auto;
 }
+.bruma-hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.bruma-cover-art {
+  position: relative;
+  width: min(100%, 180svh);
+  aspect-ratio: 1357 / 703;
+  overflow: hidden;
+  margin-inline: auto;
+}
+.bruma-cover-art img {
+  position: absolute;
+  object-fit: fill;
+}
+.bruma-cover-credit {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.25rem;
+  margin: 0 2.8%;
+  padding: 1rem 0;
+  border-top: 1px solid #383838;
+  font-size: .86rem;
+}
+.bruma-cover-credit img { width: 2.3rem; height: auto; }
+@media (max-width: 42rem) {
+  .bruma-cover-art {
+    aspect-ratio: 1 / 1.18;
+  }
+  .bruma-cover-art img { object-fit: cover; }
+  .bruma-cover-art img:nth-last-child(3) { object-fit: fill; }
+  .bruma-cover-credit { margin: 0 5%; padding-block: 1.5rem; }
+}
