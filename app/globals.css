@@ -242,76 +242,95 @@
   }
 }
 
-/* Quiet capsule actions: close to the blister, without overlapping its artwork. */
+/* Contour-only speech bubbles, revealed by interaction with the collectible. */
 .hero-bubble {
   position: absolute;
-  display: inline-flex;
-  min-height: 48px;
-  min-width: 154px;
-  max-width: 45vw;
-  align-items: center;
-  justify-content: center;
-  padding: 12px 23px;
-  border: 1px solid #002FA7;
-  border-radius: 9999px;
-  background: #002FA7;
-  color: #fff;
-  box-shadow: 0 8px 22px rgb(0 47 167 / .12);
-  font-size: clamp(.75rem, 1.05vw, .875rem);
+  display: grid;
+  width: clamp(150px, 17vw, 218px);
+  aspect-ratio: 310 / 160;
+  place-items: center;
+  color: #002fa7;
+  font-size: clamp(.74rem, 1.1vw, .9rem);
   font-weight: 600;
-  line-height: 1.25;
-  white-space: nowrap;
+  line-height: 1.15;
   text-align: center;
   text-decoration: none;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transform: scale(.82);
-  transition: background-color 200ms ease, box-shadow 200ms ease, visibility 0s linear 800ms;
+  transform: translateY(9px) scale(.96);
+  transition: opacity 680ms ease, transform 850ms cubic-bezier(.16,1,.3,1), visibility 0s linear 850ms;
 }
-.hero-bubble-label { position: relative; z-index: 1; }
-.hero-bubbles.is-visible .hero-bubble {
+.hero-bubble-outline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 4px 10px rgb(0 47 167 / .035));
+  transition: transform 450ms cubic-bezier(.2,.8,.2,1);
+}
+.hero-bubble-label {
+  position: relative;
+  z-index: 1;
+  padding: 0 15px 9px;
+  transition: transform 350ms cubic-bezier(.2,.8,.2,1);
+}
+.hero-bubbles.is-visible .hero-bubble,
+.hero-bubble:focus-visible {
+  opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  opacity: 1;
-  animation: hero-pill-pop 720ms cubic-bezier(.22,1,.36,1) both;
-  transition-delay: 0s;
+  transform: none;
+  transition-delay: 0ms;
 }
+.hero-bubbles.is-visible .hero-bubble-cv { transition-delay: 110ms; }
+/* Motion, rather than underlining, signals that each bubble is clickable. */
+@media (hover: hover) {
+  .hero-bubble:hover .hero-bubble-outline {
+    animation: hero-bubble-nudge 700ms cubic-bezier(.2,.8,.2,1) both;
+  }
+  .hero-bubble:hover .hero-bubble-label { transform: translateY(-2px); }
+}
+.hero-bubble:focus-visible .hero-bubble-outline { animation: hero-bubble-nudge 700ms cubic-bezier(.2,.8,.2,1) both; }
+@keyframes hero-bubble-nudge {
+  0%, 100% { transform: translateY(0) scale(1); }
+  40% { transform: translateY(-5px) scale(1.025); }
+  72% { transform: translateY(-2px) scale(.995); }
+}
+.hero-bubble:focus-visible { outline: 2px solid #002fa7; outline-offset: 4px; }
 .hero-bubble-work {
-  left: max(0%, calc(50% - 390px));
-  top: 28%;
-  animation-delay: 0ms;
+  left: max(0%, calc(50% - 405px));
+  top: 24%;
 }
 .hero-bubble-cv {
-  right: max(0%, calc(50% - 390px));
-  bottom: 28%;
+  right: max(0%, calc(50% - 405px));
+  bottom: 23%;
 }
-.hero-bubbles.is-visible .hero-bubble-cv { animation-delay: 170ms; }
-@keyframes hero-pill-pop {
-  0% { opacity: 0; transform: scale(.82); }
-  60% { opacity: 1; transform: scale(1.055); }
-  80% { opacity: 1; transform: scale(.99); }
-  100% { opacity: 1; transform: scale(1); }
+.hero-bubble-work .hero-bubble-outline { transform: scaleX(-1); }
+@media (hover: hover) {
+  .hero-bubble-work:hover .hero-bubble-outline { animation-name: hero-bubble-nudge-mirrored; }
 }
-.hero-bubble:hover,
-.hero-bubble:focus-visible {
-  background: #001f79;
-  box-shadow: 0 12px 28px rgb(0 47 167 / .2);
+.hero-bubble-work:focus-visible .hero-bubble-outline { animation-name: hero-bubble-nudge-mirrored; }
+@keyframes hero-bubble-nudge-mirrored {
+  0%, 100% { transform: scaleX(-1) translateY(0) scale(1); }
+  40% { transform: scaleX(-1) translateY(-5px) scale(1.025); }
+  72% { transform: scaleX(-1) translateY(-2px) scale(.995); }
 }
-.hero-bubble:focus-visible { outline: 3px solid #002FA7; outline-offset: 4px; }
 @media (max-width: 767px) {
-  .hero-bubble { min-height: 43px; min-width: 0; padding: 10px 15px; font-size: .73rem; }
-  .hero-bubble-work { left: 0; top: auto; bottom: 13%; }
-  .hero-bubble-cv { right: 0; bottom: 4%; }
+  .hero-bubble {
+    width: clamp(126px, 37vw, 174px);
+    font-size: .73rem;
+  }
+  .hero-bubble-work { left: 0; top: auto; bottom: 14%; }
+  .hero-bubble-cv { right: 0; bottom: 3%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-bubble,
-  .hero-bubbles.is-visible .hero-bubble {
-    animation: none;
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
+  .hero-bubble, .hero-bubble-outline, .hero-bubble-label { transition: none; }
+  .hero-bubble { transform: none; }
+  .hero-bubble:focus-visible .hero-bubble-outline,
+  .hero-bubble:hover .hero-bubble-outline { animation: none; }
+  .hero-bubble:hover .hero-bubble-label { transform: none; }
 }
 
 
