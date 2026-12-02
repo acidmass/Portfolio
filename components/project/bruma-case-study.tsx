@@ -61,6 +61,21 @@ function Panel({ id, label, title, tone, children }: {
   )
 }
 
+const coverLayers = [
+  ['barcode-illustration-isolated-1-1', 2.8, 4.8, 16, 9.7],
+  ['image-4', 26.4, 9.7, 15, 50.7],
+  ['image-5', 42.7, 34.8, 11.6, 25.6],
+  ['image-62', 55.6, 12.5, 16.5, 47.9],
+  ['ire', 26.4, 63, 11.9, 13.1],
+  ['image-3', 39.6, 63, 12.3, 26.8],
+  ['ryoji-ikeda', 58.7, 66.7, 12, 14.4],
+  ['shape-with-text-2', 15.1, 21.3, 21.1, 17.1],
+  ['shape-with-text', 15.1, 72.7, 8.9, 17.1],
+  ['vector-2-1', 40.3, 9.7, 30.4, 80.1],
+  ['tag-1', 66.7, 15.6, 8.2, 15.5],
+  ['sombra-verde-1', 74.6, 33.6, 25.5, 76],
+] as const
+
 const fragments = [
   'sombra-verde-1', 'ire', 'tag-1', 'vector-2-1', 'barcode-illustration-isolated-1-1',
   'image-3', 'image-4', 'image-5', 'image-62', 'ryoji-ikeda',
@@ -101,20 +116,16 @@ export function BrumaCaseStudy({ project }: { project: Project }) {
   return (
     <div ref={stack} className="bruma">
       <section className="bruma-panel bruma-hero" aria-labelledby="bruma-title">
-        <div className="bruma-wrap bruma-hero-grid grid min-h-[inherit] items-center gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-          <div className="relative z-10">
-            <p className="bruma-meta mb-5 text-[var(--bruma-green)]">{t('Revista cultural digital', 'Digital culture magazine')} · 2026</p>
-            <h1 id="bruma-title">
-              <Image src={`${assets}/bruma-logo.svg`} alt="BRUMA" width={47} height={72} priority className="h-[clamp(5rem,15vw,12rem)] w-auto" />
-            </h1>
-            <p className="bruma-meta mt-5 text-[var(--bruma-pink)]">001_EL UMBRAL.EXE</p>
-            <p className="mt-4 max-w-[13ch] text-[clamp(2rem,4.4vw,5rem)] font-bold leading-[.98] tracking-[-.065em]">{t('Una interfaz para lo indefinido.', 'An interface for the undefined.')}</p>
-          </div>
-          <Image
-            src={`${assets}/responsive-website-mockup.webp`}
-            alt={t('BRUMA en portátil, tableta y móvil', 'BRUMA on laptop, tablet and phone')}
-            width={5000} height={3333} preload className="h-auto w-full"
-          />
+        <div className="bruma-cover-art" aria-hidden="true">
+          {coverLayers.map(([file, x, y, width, height]) => (
+            <Image key={file} alt="" src={`${assets}/${file}.webp`} width={500} height={500}
+              loading="eager" style={{ left: x + '%', top: y + '%', width: width + '%', height: height + '%' }} />
+          ))}
+        </div>
+        <div className="bruma-cover-credit">
+          <h1 id="bruma-title"><Image src={`${assets}/bruma-logo.svg`} width={47} height={72} alt="BRUMA" /></h1>
+          <div><p className="bruma-meta text-[var(--bruma-green)]">001_EL UMBRAL.EXE</p>
+            <p>{t('Revista cultural digital', 'Digital culture magazine')} · 2026</p></div>
         </div>
       </section>
 
@@ -129,6 +140,7 @@ export function BrumaCaseStudy({ project }: { project: Project }) {
             ))}
           </dl>
         </div>
+        <Image src={`${assets}/responsive-website-mockup.webp`} alt={t('BRUMA en portátil, tableta y móvil', 'BRUMA on laptop, tablet and phone')} width={5000} height={3333} className="mt-9 w-full" />
       </Panel>
 
       <Panel id="bruma-desafio" label={t('El desafío', 'The challenge')} title={t('Explorar sin perder el hilo.', 'Explore without losing the thread.')}>
