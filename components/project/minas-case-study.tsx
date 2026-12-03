@@ -8,13 +8,13 @@ import './minas.css'
 
 type Shot = keyof typeof sizes
 type Pair = [string, string]
-type Chapter = { label: Pair; title: Pair; body: Pair; shots: Shot[] }
+type Chapter = { label: Pair; title: Pair; body: Pair; plate?: "type-specimen" | "screen-flow"; shots: Shot[] }
 
 const chapters: Chapter[] = [
   {
     label: ['El encargo', 'The brief'],
     title: ['Once días en La Unión.', 'Eleven days in La Unión.'],
-    body: ['Para la 64.ª edición del Festival Internacional del Cante de las Minas diseñé un programa interactivo como proyecto académico de Gráfica Interactiva. El reto era dar acceso a actuaciones repartidas entre varios días y sedes. En la portada dejé dos entradas: Artistas para quien busca un nombre y Calendario para quien ya sabe cuándo irá.', 'For the 64th Festival Internacional del Cante de las Minas, I designed an interactive programme as an academic project in interactive graphic design. Performances were spread across several days and venues. I gave the homepage two entry points: Artists for someone looking for a name, and Calendar for someone who already knows when they can attend.'],
+    body: ['Para la 64.ª edición del Festival Internacional del Cante de las Minas diseñé un programa interactivo como proyecto académico de Gráfica Interactiva. Me encargué del diseño UI/UX, la dirección de arte, la identidad visual y el desarrollo conceptual. La propuesta de 2025 replantea el programa en PDF como una publicación interactiva: una persona que ya está en el festival puede entrar directamente por el dato que conoce. En la portada dejé dos entradas: Artistas para quien busca un nombre y Calendario para quien ya sabe cuándo irá.', 'For the 64th Festival Internacional del Cante de las Minas, I designed an interactive programme as an academic project in interactive graphic design. My role covered UI/UX design, art direction, visual identity and concept development. This 2025 proposal reimagines the PDF programme as an interactive publication: someone already at the festival can start with the information they have. I gave the homepage two entry points: Artists for someone looking for a name, and Calendar for someone who already knows when they can attend.'],
     shots: ['mobile-home', 'menu'],
   },
   {
@@ -22,6 +22,18 @@ const chapters: Chapter[] = [
     title: ['Del cartel al programa.', 'From poster to programme.'],
     body: ['Estudié cómo festivales como Inverfest, Actual y MIRA presentan su identidad y cómo otros sitios organizan la navegación. En los wireframes separé dos tareas que el cartel reúne en una sola superficie: explorar el festival y consultar un dato concreto. El menú conecta calendario, artistas, ficha y sedes.', 'I studied how festivals including Inverfest, Actual and MIRA present their identities, alongside examples of web navigation. In the wireframes I separated two tasks that share a single surface on a poster: exploring the festival and looking up a specific detail. The menu connects the calendar, artists, details and venues.'],
     shots: ['wire-home', 'mobile-wire-home'],
+  },
+  {
+    label: ['Sistema visual', 'Visual system'],
+    title: ['Los colores del cartel pasan a la pantalla.', 'From festival poster to screen.'],
+    body: ['Tomé el verde y el rosa del cartel original. En la portada, las dos tintas separan el nombre del festival y el fondo. En las páginas interiores se funden en un degradado vertical: el verde abre el directorio y el rosa acompaña la llegada a los eventos destacados. Sobre ese fondo, el blanco reúne nombres, fechas y ubicaciones. Miguer Sans Regular da forma a títulos y categorías; Gantari permite variar el peso y la cursiva para distinguir la información de consulta.', 'I took green and pink from the original festival poster. On the cover, the two colours separate the festival name from the background. Inside, they merge into a vertical gradient: green opens the directory and pink marks the featured events further down. White carries names, dates and locations. Miguer Sans Regular shapes the headings and categories. Gantari offers changes in weight and italics for the programme details.'],
+    shots: [], plate: 'type-specimen',
+  },
+  {
+    label: ['Flujo de navegación', 'Navigation flow'],
+    title: ['Una entrada por fecha, otra por artista.', 'Start with a date or an artist.'],
+    body: ['Desde la portada, Calendario lleva de un día a sus eventos, horarios y ubicaciones, con acceso a entradas para los espectáculos de pago. Artistas parte de una disciplina y conduce a la ficha individual, que reúne biografía, trayectoria y actuaciones. Sedes ofrece otro recorrido: elegir un espacio, localizarlo y consultar qué se programa allí. El menú inferior da acceso directo a las secciones en cualquier punto. Dentro de cada pantalla, los módulos se suceden en un desplazamiento vertical pensado para el móvil.', 'From the homepage, Calendar leads from a day to its events, times and locations, with a ticket link for paid performances. Artists starts with a discipline and leads to a profile with a biography, career and performances. Venues provides another route: choose a space, locate it and see what is on there. The bottom menu provides a shortcut to the sections throughout. Within each screen, modules follow one another in a vertical reading sequence designed for mobile.'],
+    shots: [], plate: 'screen-flow',
   },
   {
     label: ['Calendario', 'Calendar'],
@@ -38,7 +50,7 @@ const chapters: Chapter[] = [
   {
     label: ['Identidad y ficha', 'Identity and artist details'],
     title: ['Sara Baras, en escena.', 'Sara Baras, on stage.'],
-    body: ['El verde y el rosa proceden del cartel del festival. En el prototipo combiné Miguer Sans para titulares e Inter para lectura. La fotografía en blanco y negro abre la ficha de Sara Baras. Antes de la biografía aparecen la fecha, la sede y el acceso a entradas. En móvil, esos datos se leen en una columna bajo la imagen.', 'Green and pink come from the festival poster. In the prototype I paired Miguer Sans for headings with Inter for reading. A black-and-white stage photograph opens Sara Baras’s profile. The date, venue and ticket action precede the biography. On mobile they form a single column below the image.'],
+    body: ['La fotografía en blanco y negro abre la ficha de Sara Baras. Antes de la biografía aparecen la fecha, la sede y el acceso a entradas. En móvil, esos datos se leen en una columna bajo la imagen.', 'A black-and-white stage photograph opens Sara Baras’s profile. The date, venue and ticket action precede the biography. On mobile they form a single column below the image.'],
     shots: ['profile', 'mobile-profile', 'wire-profile', 'mobile-wire-profile'],
   },
   {
@@ -115,8 +127,8 @@ export function MinasCaseStudy() {
         {device('device-home', ['Portada en móvil', 'Festival homepage on a phone'])}
       </div>
     </section>
-    {chapters.map(({label,title,body,shots}) => {
-      const visual = devices[shots[0]] ?? (!shots.length ? ['device-touch', ['Acceso al calendario en móvil', 'Opening the calendar on a phone']] as const : null)
+    {chapters.map(({label,title,body,shots,plate}) => {
+      const visual = devices[shots[0]] ?? (!shots.length && !plate ? ['device-touch', ['Acceso al calendario en móvil', 'Opening the calendar on a phone']] as const : null)
       return <section key={label[0]} className="minas-chapter">
         <div className={visual ? 'minas-spread' : ''}>
           <div className="minas-prose"><header><p>{t(label)}</p><h2>{t(title)}</h2></header>
@@ -124,6 +136,16 @@ export function MinasCaseStudy() {
           </div>
           {visual && <div className="minas-device-plate">{device(visual[0], [visual[1][0], visual[1][1]])}</div>}
         </div>
+        {plate === 'type-specimen' && <ul className="minas-swatches">
+          {(['#345E2C','#D96B88','#FFFFFF'] as const).map(color => <li key={color} style={{backgroundColor:color,color:color === '#345E2C' ? '#fff' : '#22151b'}}>{color}</li>)}
+        </ul>}
+        {plate && <figure className="minas-document">
+          <a href={'/projects/cante-de-las-minas/' + plate + '.webp'} aria-label={t(['Ampliar la lámina original','Enlarge original project sheet'])}>
+            <Image src={'/projects/cante-de-las-minas/' + plate + '.webp'} width={1632} height={plate === 'type-specimen' ? 842 : 1513}
+              alt={plate === 'type-specimen' ? t(['Muestras originales de Miguer Sans Regular y Gantari en cinco estilos','Original samples of Miguer Sans Regular and five Gantari styles']) : t(['Diagrama original con portada, calendario, artistas, ficha, sedes y menú','Original flow diagram with homepage, calendar, artists, profile, venues and menu'])} />
+          </a>
+          <figcaption>{plate === 'type-specimen' ? t(['Gantari · Regular, Medium, SemiBold, Bold y SemiBold Italic','Gantari · Regular, Medium, SemiBold, Bold and SemiBold Italic']) : t(['Recorridos del prototipo · Ampliar el diagrama','Prototype routes · Enlarge diagram'])} ↗</figcaption>
+        </figure>}
         {shots.length > 0 && (visual ? <details><summary>{t(['Explorar las pantallas originales', 'Explore the original screens'])}</summary>
           <div className="minas-gallery">{shots.slice(0,2).map(figure)}</div></details> :
           <div className="minas-gallery">{shots.slice(0,2).map(figure)}</div>)}

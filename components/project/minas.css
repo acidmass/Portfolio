@@ -35,3 +35,8 @@
 .minas-chapter details+details { margin-top:0; }
 .minas-chapter details+details summary { margin-top:0; }
 @media(max-width:42rem){ .minas-spread { grid-template-columns:1fr; gap:1.6rem; } .minas-device-plate { width:88%; margin:auto; } .minas-duet {width:100%;margin-top:1.75rem;} .minas-device-plate img{max-height:26rem;} }
+.minas-swatches { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;list-style:none;margin:2rem 0 0;border:1px solid #20391c; }
+.minas-swatches li { padding:clamp(.7rem,2vw,2rem);font:600 .85rem/1.5 monospace; }
+.minas-document { margin:2rem 0 0; }
+.minas-document img { display:block;width:100%;height:auto; }
+.minas-document figcaption { margin-top:.7rem;font-size:.86rem; }
