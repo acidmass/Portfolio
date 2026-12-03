@@ -9,11 +9,11 @@ import './minas.css'
 
 type Shot = keyof typeof sizes
 type Pair = [string, string]
-type Chapter = { label: Pair; title: Pair; body: Pair; plate?: "type-specimen" | "screen-flow"; shots: Shot[] }
+type Chapter = { tone?: 'green' | 'pink'; label: Pair; title: Pair; body: Pair; plate?: "type-specimen" | "screen-flow"; shots: Shot[] }
 
 const chapters: Chapter[] = [
   {
-    label: ['El encargo', 'The brief'],
+    tone: 'green', label: ['El encargo', 'The brief'],
     title: ['Once días en La Unión.', 'Eleven days in La Unión.'],
     body: ['Para la 64.ª edición del Festival Internacional del Cante de las Minas diseñé un programa interactivo como proyecto académico de Gráfica Interactiva. Me encargué del diseño UI/UX, la dirección de arte, la identidad visual y el desarrollo conceptual. La propuesta de 2025 replantea el programa en PDF como una publicación interactiva: una persona que ya está en el festival puede entrar directamente por el dato que conoce. En la portada dejé dos entradas: Artistas para quien busca un nombre y Calendario para quien ya sabe cuándo irá.', 'For the 64th Festival Internacional del Cante de las Minas, I designed an interactive programme as an academic project in interactive graphic design. My role covered UI/UX design, art direction, visual identity and concept development. This 2025 proposal reimagines the PDF programme as an interactive publication: someone already at the festival can start with the information they have. I gave the homepage two entry points: Artists for someone looking for a name, and Calendar for someone who already knows when they can attend.'],
     shots: ['mobile-home', 'menu'],
@@ -37,13 +37,13 @@ const chapters: Chapter[] = [
     shots: [], plate: 'screen-flow',
   },
   {
-    label: ['Calendario', 'Calendar'],
+    tone: 'pink', label: ['Calendario', 'Calendar'],
     title: ['¿Qué hay el miércoles?', 'What’s on Wednesday?'],
     body: ['El 30 de julio permite seguir una decisión desde el boceto hasta el diseño final. En móvil, el día seleccionado precede a una lista vertical. En escritorio se ven las once fechas y los seis eventos de esa jornada en tres columnas. Cada bloque reúne la actividad y su sede, con la hora destacada cuando está disponible.', 'July 30 traces one decision from sketch to final design. On mobile, the selected day leads into a vertical list. Desktop shows all eleven dates and the six events for that day in three columns. Each entry pairs the activity with its venue and highlights the time when available.'],
     shots: ['calendar', 'mobile-calendar', 'wire-calendar', 'mobile-wire-calendar'],
   },
   {
-    label: ['Directorio', 'Directory'],
+    tone: 'green', label: ['Directorio', 'Directory'],
     title: ['Encontrar una voz.', 'Finding a voice.'],
     body: ['El directorio agrupa a los artistas por cante, guitarra, baile e instrumentistas. En escritorio, la categoría y los nombres comparten una vista. En móvil, «Cante» introduce la lista de 19 artistas y el recuento anticipa su extensión.', 'The directory groups performers by singing, guitar, dance and instrumental performance. On desktop, categories and names sit alongside one another. On mobile, the singing category introduces a list of 19 artists, with a count before the first name.'],
     shots: ['artists', 'mobile-artists', 'wire-artists', 'mobile-wire-artists'],
@@ -55,13 +55,13 @@ const chapters: Chapter[] = [
     shots: ['profile', 'mobile-profile', 'wire-profile', 'mobile-wire-profile'],
   },
   {
-    label: ['Sedes', 'Venues'],
+    tone: 'pink', label: ['Sedes', 'Venues'],
     title: ['El festival también es la ciudad.', 'The city is part of the festival.'],
     body: ['El Mercado Público, la Casa del Piñón y el Museo Minero tienen un lugar propio en el programa. Cada sede combina una fotografía reconocible con tres opciones: conocer el espacio, situarlo en el mapa y consultar sus eventos. En escritorio, imagen y acciones se leen en paralelo. En móvil, cada sede ocupa su propio tramo del recorrido.', 'The Mercado Público, Casa del Piñón and Museo Minero each have a place in the programme. A photograph identifies each venue alongside three options: read about the space, locate it on a map and explore its events. Desktop pairs images with actions side by side. On mobile, each venue occupies its own stretch of the page.'],
     shots: ['venues', 'mobile-venues', 'wire-venues', 'mobile-wire-venues'],
   },
   {
-    label: ['Resultado y reflexión', 'Outcome and reflection'],
+    tone: 'green', label: ['Resultado y reflexión', 'Outcome and reflection'],
     title: ['Del escenario al bolsillo.', 'From stage to pocket.'],
     body: ['El resultado es un prototipo de Figma para móvil y escritorio. Al comparar ambos formatos, la decisión más importante fue qué información mantener junta: día y eventos en el calendario, categoría y nombres en el directorio, espacio y mapa en las sedes. Esa relación da continuidad al programa incluso cuando cambia la composición.', 'The outcome is a Figma prototype for mobile and desktop. Comparing the formats brought one decision into focus: which information should stay together. Days belong with events, categories with names, and venues with maps. Those relationships carry the programme across screen sizes even as the layouts change.'],
     shots: [],
@@ -130,9 +130,9 @@ export function MinasCaseStudy() {
       </div>
       <p id="minas-drag-help" className="minas-hint">{t(['Arrastra los dispositivos o muévelos con las teclas de dirección izquierda y derecha.', 'Drag the devices or move them with the left and right arrow keys.'])}</p>
     </section>
-    {chapters.map(({label,title,body,shots,plate}) => {
+    {chapters.map(({label,title,body,shots,plate,tone}) => {
       const visual = devices[shots[0]] ?? (!shots.length && !plate ? ['device-touch', ['Acceso al calendario en móvil', 'Opening the calendar on a phone']] as const : null)
-      return <section key={label[0]} className="minas-chapter">
+      return <section key={label[0]} className="minas-chapter" data-tone={plate ? 'paper' : tone}>
         <div className={visual ? 'minas-spread' : ''}>
           <div className="minas-prose"><header><p>{t(label)}</p><h2>{t(title)}</h2></header>
             <p className="minas-story">{t(body)}</p>
