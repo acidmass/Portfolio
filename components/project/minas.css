@@ -26,12 +26,12 @@
 .minas-opening header p { display:flex; justify-content:space-between; gap:1rem; font:600 .8rem/1.5 ui-monospace,monospace; }
 .minas-opening header p:last-child { border-bottom:1px solid; padding-bottom:1rem; }
 .minas-duet { position:relative; width:min(95%,62rem); margin:2rem auto 0; padding:0 10% 1.5% 0; }
-.minas-duet img { display:block; height:auto; mix-blend-mode:multiply; }
+.minas-duet img { display:block; height:auto; }
 .minas-duet .device-laptop { width:100%; }
 .minas-duet .device-home { position:absolute; width:23%; right:0; bottom:0; }
 .minas-spread { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr); gap:clamp(2rem,6vw,7rem); align-items:center; }
-.minas-device-plate { background:#f7f5f3; display:grid; place-items:center; padding:clamp(1.4rem,3vw,3rem); border-radius:48% 48% 0 0; }
-.minas-device-plate img { display:block; width:auto; max-width:100%; height:auto; max-height:min(65svh,35rem); mix-blend-mode:multiply; }
+.minas-device-plate { display:grid; place-items:center; padding:clamp(1.4rem,3vw,3rem); }
+.minas-device-plate img { display:block; width:auto; max-width:100%; height:auto; max-height:min(65svh,35rem); }
 .minas-chapter details+details { margin-top:0; }
 .minas-chapter details+details summary { margin-top:0; }
 @media(max-width:42rem){ .minas-spread { grid-template-columns:1fr; gap:1.6rem; } .minas-device-plate { width:88%; margin:auto; } .minas-duet {width:100%;margin-top:1.75rem;} .minas-device-plate img{max-height:26rem;} }
