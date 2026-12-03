@@ -1,0 +1,35 @@
+.home-introduction {
+  background: linear-gradient(180deg, #fff 0%, #fafbff 22%, #edf2ff 72%, #f0f3ff 100%);
+  color: #002fa7;
+  font-weight: 400;
+}
+.home-introduction::before {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: auto 0 100%;
+  height: clamp(3rem, 10svh, 7rem);
+  background: linear-gradient(to bottom, transparent, white);
+}
+.home-introduction .skills-reveal-pill {
+  color: inherit;
+  font-weight: inherit;
+  border-color: rgb(0 47 167 / .22);
+}
+.home-introduction .interactive-name-trigger:focus-visible {
+  outline-color: currentColor;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .home-introduction :is(.about-ink, .interactive-name-trigger, .skills-reveal-pill) {
+      display: inline-block;
+      animation: home-reading-ink 1s linear both;
+      animation-timeline: view(block);
+      animation-range: entry calc(0% + var(--ink-start, 0%)) cover calc(32% + var(--ink-start, 0%));
+    }
+    @keyframes home-reading-ink {
+      from { color: #526386; }
+      to { color: #002fa7; }
+    }
+  }
+}

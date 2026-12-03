@@ -1,6 +1,5 @@
 'use client'
 
-import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { Collectible } from '@/components/collectible'
 import { Container } from '@/components/container'
@@ -65,13 +64,24 @@ export function Hero() {
             onPointerEnter={showBubbles}
             onFocus={showBubbles}
           >
-            <Link
+            <a
               href="#selected-work"
+              onClick={(event) => {
+                if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+                if (window.location.hash === '#selected-work') {
+                  const projects = document.getElementById('selected-work')
+                  if (projects) {
+                    event.preventDefault()
+                    projects.scrollIntoView({ block: 'start' })
+                    projects.focus({ preventScroll: true })
+                  }
+                }
+              }}
               className="hero-bubble hero-bubble-work pointer-events-auto"
             >
               <BubbleShape />
               <span className="hero-bubble-label">{copy(language, 'Ver proyectos', 'View projects')}</span>
-            </Link>
+            </a>
             {site.cv.available && (
               <a
                 href={site.cv.href}
