@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { useEffect, useRef } from 'react'
 import { useLanguage } from '@/components/language-provider'
 import sizes from './minas-media.json'
+import { enableDeviceMotion } from './minas-motion'
 import './minas.css'
 
 type Shot = keyof typeof sizes
@@ -84,7 +85,8 @@ export function MinasCaseStudy() {
       }
     })
     stack.current?.querySelectorAll('section').forEach(panel => observer.observe(panel))
-    return () => observer.disconnect()
+    const stopMotion = stack.current && enableDeviceMotion(stack.current)
+    return () => { observer.disconnect(); stopMotion?.() }
   }, [])
 
   function figure(shot: Shot) {
@@ -98,13 +100,13 @@ export function MinasCaseStudy() {
       <a href={src} aria-label={t(['Abrir imagen completa', 'Open full image']) + ' · ' + caption}>
         <Image src={src} alt={caption} width={width} height={height} />
       </a>
-      <figcaption>{caption} ↗</figcaption>
+      <figcaption>{caption}</figcaption>
     </figure>
   }
 
   function device(id: Shot, description: Pair) {
     const [width, height] = sizes[id]
-    return <Image className={id} src={'/projects/cante-de-las-minas/' + id + '.webp'}
+    return <Image data-minas-device="" draggable={false} tabIndex={0} aria-describedby="minas-drag-help" className={id} src={'/projects/cante-de-las-minas/' + id + '.webp'}
       alt={t(description)} width={width} height={height} loading={id === 'device-laptop' || id === 'device-home' ? 'eager' : 'lazy'} />
   }
 
@@ -126,6 +128,7 @@ export function MinasCaseStudy() {
         {device('device-laptop', ['Portada en portátil', 'Festival homepage on laptop'])}
         {device('device-home', ['Portada en móvil', 'Festival homepage on a phone'])}
       </div>
+      <p id="minas-drag-help" className="minas-hint">{t(['Arrastra los dispositivos o muévelos con las teclas de dirección izquierda y derecha.', 'Drag the devices or move them with the left and right arrow keys.'])}</p>
     </section>
     {chapters.map(({label,title,body,shots,plate}) => {
       const visual = devices[shots[0]] ?? (!shots.length && !plate ? ['device-touch', ['Acceso al calendario en móvil', 'Opening the calendar on a phone']] as const : null)
@@ -144,7 +147,7 @@ export function MinasCaseStudy() {
             <Image src={'/projects/cante-de-las-minas/' + plate + '.webp'} width={1632} height={plate === 'type-specimen' ? 842 : 1513}
               alt={plate === 'type-specimen' ? t(['Muestras originales de Miguer Sans Regular y Gantari en cinco estilos','Original samples of Miguer Sans Regular and five Gantari styles']) : t(['Diagrama original con portada, calendario, artistas, ficha, sedes y menú','Original flow diagram with homepage, calendar, artists, profile, venues and menu'])} />
           </a>
-          <figcaption>{plate === 'type-specimen' ? t(['Gantari · Regular, Medium, SemiBold, Bold y SemiBold Italic','Gantari · Regular, Medium, SemiBold, Bold and SemiBold Italic']) : t(['Recorridos del prototipo · Ampliar el diagrama','Prototype routes · Enlarge diagram'])} ↗</figcaption>
+          <figcaption>{plate === 'type-specimen' ? t(['Gantari · Regular, Medium, SemiBold, Bold y SemiBold Italic','Gantari · Regular, Medium, SemiBold, Bold and SemiBold Italic']) : t(['Recorridos del prototipo · Ampliar el diagrama','Prototype routes · Enlarge diagram'])}</figcaption>
         </figure>}
         {shots.length > 0 && (visual ? <details><summary>{t(['Explorar las pantallas originales', 'Explore the original screens'])}</summary>
           <div className="minas-gallery">{shots.slice(0,2).map(figure)}</div></details> :
