@@ -1,3 +1,4 @@
+import { MinasCaseStudy } from '@/components/project/minas-case-study'
 import { pageMetadata } from '@/lib/page-metadata'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
@@ -25,7 +26,7 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <article>
-      {slug === 'bruma' ? (
+      {slug === 'cante-de-las-minas' ? <MinasCaseStudy /> : slug === 'bruma' ? (
         <BrumaCaseStudy project={project} />
       ) : (
         <>

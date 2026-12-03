@@ -1,0 +1,118 @@
+{
+  "wire-home": [
+    1280,
+    832
+  ],
+  "wire-calendar": [
+    1280,
+    2214
+  ],
+  "wire-artists": [
+    1280,
+    2214
+  ],
+  "wire-profile": [
+    1280,
+    2486
+  ],
+  "wire-venues": [
+    1280,
+    4507
+  ],
+  "mobile-wire-home": [
+    412,
+    917
+  ],
+  "mobile-wire-calendar": [
+    412,
+    2524
+  ],
+  "mobile-wire-artists": [
+    412,
+    2069
+  ],
+  "mobile-wire-profile": [
+    412,
+    1703
+  ],
+  "mobile-wire-venues": [
+    412,
+    1964
+  ],
+  "cover": [
+    1280,
+    832
+  ],
+  "menu": [
+    947,
+    653
+  ],
+  "calendar": [
+    1280,
+    2224
+  ],
+  "artists": [
+    1280,
+    1766
+  ],
+  "profile": [
+    1280,
+    2417
+  ],
+  "venues": [
+    1280,
+    3266
+  ],
+  "mobile-home": [
+    402,
+    874
+  ],
+  "mobile-calendar": [
+    402,
+    3407
+  ],
+  "mobile-artists": [
+    402,
+    2385
+  ],
+  "mobile-profile": [
+    402,
+    3372
+  ],
+  "mobile-venues": [
+    402,
+    4598
+  ],
+  "device-laptop": [
+    1350,
+    776
+  ],
+  "device-home": [
+    432,
+    593
+  ],
+  "device-calendar": [
+    325,
+    564
+  ],
+  "device-artists": [
+    334,
+    541
+  ],
+  "device-profile": [
+    294,
+    571
+  ],
+  "device-venues": [
+    340,
+    570
+  ],
+  "device-menu": [
+    343,
+    608
+  ],
+  "device-touch": [
+    605,
+    1071
+  ]
+}

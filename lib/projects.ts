@@ -466,6 +466,17 @@ const catalog: Project[] = [
   }
 ]
 
+catalog.push({
+  slug: 'cante-de-las-minas', number: '06', title: 'Cante de las Minas', featured: false,
+  categories: ['Programa interactivo', 'Diseño de interfaz'], tools: ['Figma'],
+  timeline: '2025–2026 · Proyecto académico',
+  description: 'Once días de flamenco en La Unión. Un programa para explorar por fecha, artista y sede.',
+  cover: { src: '/projects/cante-de-las-minas/cover.webp', alt: 'Portada rosa y verde del programa Cante de las Minas' },
+  content: { process: { images: [] }, design: { images: [] }, visualSystem: { images: [] }, responsive: { images: [] }, result: { images: [] } },
+  en: { categories: ['Interactive programme', 'Interface design'], timeline: '2025–2026 · Academic project',
+    description: 'Eleven days of flamenco in La Unión. A programme to explore by date, artist and venue.' },
+})
+
 const priorityCase = catalog.find(project => project.slug === 'murcia-pedalea')
 export const projects = priorityCase ? [priorityCase, ...catalog.filter(project => project !== priorityCase)] : catalog
 export const featuredProjects = projects.filter((project) => project.featured)
