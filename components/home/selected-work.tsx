@@ -13,14 +13,12 @@ export function SelectedWork() {
   const { language } = useLanguage()
 
   return (
-    <section id="selected-work" tabIndex={-1} aria-labelledby="selected-title" className="relative z-20 bg-[var(--portfolio-soft)] text-[var(--portfolio-ink)]">
-      <Container className="py-16 md:py-24">
-        <h2 id="selected-title" className="max-w-3xl text-4xl font-semibold leading-[1.08] tracking-[-.04em] md:text-6xl">
-          {copy(language, 'Proyectos seleccionados', 'Selected work')}
+    <section id="selected-work" tabIndex={-1} aria-labelledby="selected-title" className="relative z-20 bg-[#f5f5f4] text-[var(--portfolio-ink)]">
+      <Container className="pt-14 pb-8 text-center md:pt-[7vw] md:pb-12">
+        <h2 id="selected-title" className="text-[min(12vw,10rem)] font-semibold leading-[0.94] tracking-[-0.075em]">
+          {copy(language, 'Proyectos', 'Selected')}{' '}
+          <span className="block">{copy(language, 'destacados', 'work')}</span>
         </h2>
-        <p className="mt-5 max-w-lg text-sm leading-relaxed text-[#555] md:text-base">
-          {copy(language, 'Desplázate para explorar cada proyecto.', 'Scroll to explore each project.')}
-        </p>
       </Container>
 
       <ol className="relative">

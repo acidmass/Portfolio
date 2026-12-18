@@ -1,7 +1,7 @@
 'use client'
 
 import { about, site } from '@/lib/site'
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import { useLanguage } from '@/components/language-provider'
 import { copy } from '@/lib/i18n'
 import Image from 'next/image'
@@ -11,7 +11,6 @@ export function AboutTeaser() {
   const { language } = useLanguage()
 
   const initialAnchor = useRef(true)
-  const [colorPortrait, setColorPortrait] = useState(false)
   const section = useRef<HTMLElement>(null)
 
   useLayoutEffect(() => {
@@ -21,7 +20,6 @@ export function AboutTeaser() {
     if (!root || !(panel instanceof HTMLElement) || !(hero instanceof HTMLElement)) return
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const details = panel.querySelector('a')
     const clamp = (value: number) => Math.max(0, Math.min(1, value))
     function fade(start: number, end: number, progress: number) {
       const t = clamp((progress - start) / (end - start))
@@ -43,18 +41,13 @@ export function AboutTeaser() {
       const progress = distance ? clamp(1 - offset / distance) : 1
       if (progress === 1 && lastProgress === 1) return
       lastProgress = progress
-      const blue = fade(0, 0.53, progress)
-      const title = fade(0.39, 0.73, progress)
       panel.style.transform = offset ? `translateY(-${offset}px)` : ''
-      panel.style.backgroundColor = `rgba(0, 47, 167, ${blue})`
-      panel.style.setProperty('--intro-opacity', String(title))
-      panel.style.setProperty('--role-opacity', String(fade(0.47, 0.81, progress)))
-      panel.style.setProperty('--bio-opacity', String(fade(0.55, 0.89, progress)))
-      panel.style.setProperty('--details-opacity', String(fade(0.64, 0.96, progress)))
+      panel.style.opacity = String(fade(0, 0.67, progress))
+      panel.style.setProperty('--intro-opacity', String(fade(0.35, 0.84, progress)))
+      panel.style.setProperty('--bio-opacity', String(fade(0.46, 0.94, progress)))
       panel.style.pointerEvents = progress < 0.5 ? 'none' : 'auto'
       hero.inert = !reduced.matches && progress >= 0.5
       panel.inert = progress < 0.5
-      if (details) details.inert = progress <= 0.64
     }
 
     function schedule() {
@@ -89,76 +82,73 @@ export function AboutTeaser() {
     }
   }, [language])
 
-  const label = 'mb-2 font-semibold'
-  const fade = 'motion-safe:transition-opacity motion-safe:duration-200'
-
   return (
-    <section ref={section} id="sobre-mi" tabIndex={-1} aria-labelledby="about-title" className="pointer-events-none relative z-10 isolate text-white">
-      <div className="pointer-events-auto flex min-h-[calc(100svh-3.75rem)] items-center bg-[#002FA7] md:min-h-[calc(100svh-4.75rem)]">
-        <Container className={`py-9 md:py-12 ${fade} opacity-[var(--intro-opacity,1)]`}>
-          <div className="group grid grid-cols-2 items-start gap-x-4 gap-y-6 text-[clamp(0.875rem,1.15vw,1.05rem)] font-normal leading-[1.35] tracking-[-0.02em] md:grid-cols-3 md:gap-x-8 md:gap-y-8">
-            <div className="col-span-2 text-pretty text-[clamp(1.55rem,3.05vw,2.95rem)] font-medium leading-[1.16] tracking-[-0.045em] md:col-start-2 md:row-start-1 md:self-center">
-              <h1 id="about-title" className="inline">
-                {copy(language, 'Soy ', 'I’m ')}
-                <button
-                  type="button"
-                  aria-pressed={colorPortrait}
-                  title={copy(language, 'Cambiar el color del retrato', 'Toggle portrait colour')}
-                  onClick={() => setColorPortrait(value => !value)}
-                  className="cursor-pointer underline decoration-[0.045em] underline-offset-[0.12em] focus-visible:outline-2"
-                >Carmen María</button>
-                <span className={`${fade} opacity-[var(--role-opacity,1)]`}>
-                  {copy(language, ', diseñadora web y UI/UX junior en Murcia.', ', a junior web and UI/UX designer based in Murcia, Spain.')}
-                </span>
-              </h1>{' '}
-              <p className={`inline ${fade} opacity-[var(--bio-opacity,1)]`}>
-                {copy(language,
-                  'Estudié Historia del Arte y Gráfica Interactiva. Diseño interfaces en Figma y las llevo a la web con código o WordPress.',
-                  'I studied Art History and Interactive Graphic Design. I design interfaces in Figma and build them with code or WordPress.',
-                )}
-              </p>
+    <section ref={section} id="sobre-mi" tabIndex={-1} aria-labelledby="about-title" className="pointer-events-none relative z-10 isolate">
+      <div className="pointer-events-auto min-h-[calc(100svh-3.75rem)] md:min-h-[calc(100svh-4.75rem)] bg-[#f5f5f4] text-[#111]">
+        <div className="relative grid h-[clamp(20rem,50vw,70svh)] grid-cols-[1fr_0.9fr_0.9fr_1fr] grid-rows-[1fr_1.85fr_1fr] gap-[clamp(4px,0.65vw,12px)] overflow-hidden bg-[#101010]">
+          {[
+            ['/projects/bruma/editorial.webp', 'col-span-2', 'scale-125 object-[50%_42%]'],
+            ['/projects/dlab/identity.webp', 'col-span-2', 'scale-125'],
+            [about.photo, '', 'object-[50%_34%]'],
+            ['/projects/murcia-pedalea/cover.webp', 'col-span-2', ''],
+            ['/projects/muebles-alvarez/cover.jpg', '', 'scale-125'],
+            ['/projects/bruma/cover.jpg', 'col-span-2', 'scale-125'],
+            ['/projects/dlab/cover.jpg', 'col-span-2', 'scale-125'],
+          ].map(([src, span, crop]) => (
+            <div key={src} className={`relative overflow-hidden rounded-[clamp(4px,0.7vw,14px)] ${span}`}>
+              <Image src={src} alt={src === about.photo ? site.name : ''} fill sizes={span ? '60vw' : '33vw'} className={`object-cover ${crop}`} />
             </div>
+          ))}
+          <h1 id="about-title" className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-[3vw] bg-gradient-to-t from-black/75 to-transparent px-[3vw] pt-[3vw] pb-[1.7vw] whitespace-nowrap text-[min(9.2vw,17svh)] font-medium leading-none tracking-[-0.075em] text-white opacity-[var(--intro-opacity,1)] motion-safe:transition-opacity">
+            <span>Carmen</span>{' '}
+            <span aria-hidden="true" className="h-px flex-1 bg-white" />
+            <span>María Pérez</span>
+          </h1>
+        </div>
 
-            <div className={`relative aspect-[4/5] w-full overflow-hidden bg-[#002FA7] md:col-start-1 md:row-start-1 md:aspect-square ${fade} opacity-[var(--role-opacity,1)]`}>
-              <Image
-                src={about.photo}
-                alt="Carmen María Pérez"
-                fill
-                sizes="(min-width: 1440px) 430px, (min-width: 768px) 32vw, 46vw"
-                className={`object-cover object-[50%_30%] ${colorPortrait ? '' : 'grayscale contrast-110 mix-blend-luminosity [@media(hover:hover)]:group-has-[button:hover]:mix-blend-normal [@media(hover:hover)]:group-has-[button:hover]:grayscale-0'}`}
-              />
-            </div>
-
-            <div className={`flex flex-col self-stretch md:col-start-3 md:row-start-2 ${fade} opacity-[var(--details-opacity,1)]`}>
-              <h2 className={label}>{copy(language, 'Herramientas', 'Tools')}</h2>
-              <p>Figma, Illustrator, Photoshop, HTML, CSS, JavaScript, WordPress{copy(language, ' y ', ' and ')}Elementor.</p>
-              {site.cv.available && (
-                <a className="mt-auto inline-flex min-h-11 w-fit items-end pb-1 font-medium underline underline-offset-4" href={site.cv.href} download>
-                  {copy(language, 'Descargar CV', 'Download CV')}
-                </a>
-              )}
-            </div>
-
-            <div className={`md:col-start-1 md:row-start-2 ${fade} opacity-[var(--details-opacity,1)]`}>
-              <h2 className={label}>{copy(language, 'Experiencia', 'Experience')}</h2>
-              <ul className="space-y-2">
-                {about.experience.map(item => (
-                  <li key={item.title}>
-                    {copy(language, item.title, item.titleEn)}
-                    <span className="block text-white/80">{item.detail}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className={`md:col-start-2 md:row-start-2 ${fade} opacity-[var(--details-opacity,1)]`}>
-              <h2 className={label}>{copy(language, 'Formación', 'Education')}</h2>
-              <ul className="space-y-2">
-                <li>{copy(language, 'Gráfica Interactiva', 'Interactive Graphic Design')}<span className="block text-white/80">Escuela de Arte de Murcia</span></li>
-                <li>{copy(language, 'Máster en Patrimonio y grado en Historia del Arte', 'Master’s in Heritage Studies and degree in Art History')}<span className="block text-white/80">Universidad de Murcia</span></li>
-              </ul>
-            </div>
+        <Container className="pt-12 text-center opacity-[var(--bio-opacity,1)] motion-safe:transition-opacity md:pt-[5vw]">
+          <p className="mx-auto max-w-[31ch] text-balance text-[clamp(1.45rem,3vw,3.2rem)] font-medium leading-[1.13] tracking-[-0.05em]">
+            {copy(language,
+              'Soy diseñadora web y UI/UX junior en Murcia. Estudié Historia del Arte y Gráfica Interactiva. Diseño interfaces en Figma y las convierto en webs con código o WordPress.',
+              'I’m a junior web and UI/UX designer based in Murcia, Spain. I studied art history and interactive graphic design. I design interfaces in Figma and build websites with code or WordPress.',
+            )}
+          </p>
+          <div className="mt-6 flex items-center justify-center gap-6 text-sm font-medium">
+            <a href={`mailto:${site.email}`} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#002FA7] px-6 text-white transition-colors hover:bg-black">
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-white" />
+              {copy(language, 'Hablemos', 'Let’s talk')}
+            </a>
+            {site.cv.available && (
+              <a href={site.cv.href} download className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-[#002FA7]">
+                {copy(language, 'Descargar CV', 'Download CV')}
+              </a>
+            )}
           </div>
+          <details className="group mx-auto mt-5 max-w-5xl">
+            <summary className="mx-auto flex min-h-11 w-fit cursor-pointer list-none items-center gap-3 text-sm font-medium text-[#383838] hover:text-[#002FA7] [&::-webkit-details-marker]:hidden">
+              {copy(language, 'Experiencia y formación', 'Experience and education')}
+              <span aria-hidden="true" className="text-xl font-normal group-open:rotate-45 motion-safe:transition-transform">+</span>
+            </summary>
+            <div className="mt-5 grid gap-6 border-t border-black/20 pt-6 text-left text-sm leading-snug md:grid-cols-3 md:gap-10">
+              <div>
+                <h2 className="mb-3 font-semibold">{copy(language, 'Experiencia', 'Experience')}</h2>
+                {about.experience.map(item => (
+                  <p key={item.title} className="mt-2">{copy(language, item.title, item.titleEn)}<span className="block text-[#555]">{item.detail}</span></p>
+                ))}
+              </div>
+              <div>
+                <h2 className="mb-3 font-semibold">{copy(language, 'Formación', 'Education')}</h2>
+                {about.education.map(item => (
+                  <p key={item.title} className="mt-2">{copy(language, item.title, item.titleEn)}<span className="block text-[#555]">{copy(language, item.detail, item.detailEn)}</span></p>
+                ))}
+              </div>
+              <div>
+                <h2 className="mb-3 font-semibold">{copy(language, 'Herramientas', 'Tools')}</h2>
+                <p>{about.tools.join(', ')}</p>
+                <p className="mt-3 text-[#555]">{copy(language, about.languages, about.languagesEn)}</p>
+              </div>
+            </div>
+          </details>
         </Container>
       </div>
     </section>
