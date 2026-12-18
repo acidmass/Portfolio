@@ -20,7 +20,6 @@ export default function AboutPage() {
         <Container className="pb-24 pt-12 md:pb-36 md:pt-20">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <p className="eyebrow text-[#002FA7]"><LocalizedText es="Un poco sobre mí" en="A little about me" /></p>
-            <p className="text-sm text-[#666]"><LocalizedText es={site.location} en="Murcia · Spain" /></p>
           </div>
           <h1 id="about-page-title" className="mt-14 max-w-[1100px] text-balance text-5xl font-medium leading-[1.05] tracking-tight sm:text-6xl md:mt-20 md:text-8xl">
             <LocalizedText es="Diseño interfaces y webs con una base visual y técnica." en="I design interfaces and websites with visual and technical foundations." />

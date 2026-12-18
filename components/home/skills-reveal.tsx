@@ -16,6 +16,7 @@ const skills = [
   { es: 'JavaScript', en: 'JavaScript' },
   { es: 'React', en: 'React' },
   { es: 'WordPress', en: 'WordPress' },
+  { es: 'Elementor', en: 'Elementor' },
   { es: 'Adobe Creative Cloud', en: 'Adobe Creative Cloud' },
 ]
 

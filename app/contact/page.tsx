@@ -13,7 +13,6 @@ export default function ContactPage() {
       <Container className="pb-24 pt-10 md:pb-40 md:pt-14">
         <div className="eyebrow flex items-center justify-between pb-4 text-muted-foreground">
           <span><LocalizedText es="Contacto" en="Contact" /></span>
-          <span><LocalizedText es={site.location} en="Murcia · Spain" /></span>
         </div>
         <h1 className="mt-14 max-w-[12ch] text-4xl font-semibold leading-tight sm:text-5xl md:mt-20 md:text-6xl xl:text-7xl">
           <LocalizedText es="Hablemos de una oportunidad." en="Let's talk about an opportunity." />
