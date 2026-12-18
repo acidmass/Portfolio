@@ -42,10 +42,10 @@ export function AboutTeaser() {
       const progress = distance ? clamp(1 - offset / distance) : 1
       if (progress === 1 && lastProgress === 1) return
       lastProgress = progress
-      const white = fade(0, 0.53, progress)
+      const blue = fade(0, 0.53, progress)
       const title = fade(0.39, 0.73, progress)
       panel.style.transform = offset ? `translateY(-${offset}px)` : ''
-      panel.style.backgroundColor = `rgba(255, 255, 255, ${white})`
+      panel.style.backgroundColor = `rgba(0, 47, 167, ${blue})`
       panel.style.setProperty('--intro-opacity', String(title))
       panel.style.setProperty('--role-opacity', String(fade(0.47, 0.81, progress)))
       panel.style.setProperty('--bio-opacity', String(fade(0.55, 0.89, progress)))
@@ -84,8 +84,8 @@ export function AboutTeaser() {
   }, [language])
 
   return (
-    <section ref={section} id="sobre-mi" aria-labelledby="about-title" className="pointer-events-none relative z-10 isolate text-[#355FC6] [&_button:focus-visible]:outline-current!">
-      <div className="pointer-events-auto min-h-[calc(100svh-3.75rem)] bg-white md:min-h-[calc(100svh-4.75rem)]">
+    <section ref={section} id="sobre-mi" aria-labelledby="about-title" className="pointer-events-none relative z-10 isolate text-white">
+      <div className="pointer-events-auto min-h-[calc(100svh-3.75rem)] bg-[#002FA7] md:min-h-[calc(100svh-4.75rem)]">
         <Container className="py-16 motion-safe:transition-opacity motion-safe:duration-200 opacity-[var(--intro-opacity,1)] md:py-24 lg:py-28">
           <p className="mb-9 text-sm font-medium tracking-tight md:mb-12">
             {copy(language, 'Sobre mí · Qué hago', 'About me · What I do')}
@@ -118,7 +118,7 @@ export function AboutTeaser() {
             </Link>
           </div>
 
-          <div className="mt-12 motion-safe:transition-opacity motion-safe:duration-200 opacity-[var(--details-opacity,1)] border-t border-current/25 [&_li]:text-inherit! [&_li]:border-current/50! pt-8 md:mt-16 md:pt-10">
+          <div className="mt-12 motion-safe:transition-opacity motion-safe:duration-200 opacity-[var(--details-opacity,1)] border-t border-current/25 pt-8 md:mt-16 md:pt-10">
             <h2 className="mb-6 text-sm font-semibold tracking-tight md:mb-8">
               {copy(language, 'Habilidades', 'Skills')}
             </h2>
