@@ -399,3 +399,36 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Let the same moving colour pass behind the navigation. */
+header:is([data-profile="clear"], [data-profile="edge"]),
+header:is([data-profile="clear"], [data-profile="edge"]) > div:first-child {
+  background: transparent;
+}
+header[data-profile="blue"],
+header[data-profile="blue"] > div:first-child {
+  background: #002FA7;
+}
+header:is([data-profile="edge"], [data-profile="blue"]) > div:first-child :is(a,button,span) {
+  color: white;
+}
+header:is([data-profile="edge"], [data-profile="blue"]) > div:first-child img {
+  filter: brightness(0) invert(1);
+}
+header:is([data-profile="edge"], [data-profile="blue"]) > div:first-child a::after {
+  background: white;
+}
+header:is([data-profile="edge"], [data-profile="blue"]) button[aria-pressed="false"] {
+  opacity: .68;
+}
+.profile-skills .skills-reveal-list { max-width: none; gap: .45rem; }
+.profile-skills .skills-reveal-pill { transition: none; }
+@media (max-width: 767px) {
+  .profile-skills .skills-reveal-list { gap: .35rem; }
+  .profile-skills .skills-reveal-pill {
+    min-height: 29px;
+    padding: 5px 10px;
+    font-size: 12px;
+    letter-spacing: -.02em;
+  }
+}
