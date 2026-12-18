@@ -16,6 +16,17 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false)
   const { language, setLanguage } = useLanguage()
   const navLabels = language === 'en' ? ['Work', 'About', 'Contact'] : ['Proyectos', 'Sobre mí', 'Contacto']
+  function followLink(event: React.MouseEvent<HTMLAnchorElement>, href: string) {
+    setOpen(false)
+    if (pathname !== '/' || href !== '/#sobre-mi' || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    if (window.location.hash === '#sobre-mi') {
+      event.preventDefault()
+      const profile = document.getElementById('sobre-mi')
+      profile?.scrollIntoView({ block: 'start' })
+      profile?.focus({ preventScroll: true })
+    }
+  }
+
   const isActive = (href: string) => pathname === href || (href === '/work' && pathname.startsWith('/projects'))
 
   useEffect(() => {
@@ -68,6 +79,7 @@ export function SiteHeader() {
               <li key={item.href}>
                 <Link
                   href={item.href}
+                  onClick={(event) => followLink(event, item.href)}
                   aria-current={isActive(item.href) ? 'page' : undefined}
                   className={cn(
                     'relative pb-1 text-[13px] font-bold uppercase tracking-[0.055em] text-[#090909] after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-[#002FA7] after:transition-transform after:duration-300 hover:after:scale-x-100 focus-visible:after:scale-x-100 motion-reduce:after:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4',
@@ -136,7 +148,7 @@ export function SiteHeader() {
                   <Link
                     href={item.href}
                     aria-current={isActive(item.href) ? 'page' : undefined}
-                    onClick={() => setOpen(false)}
+                    onClick={(event) => followLink(event, item.href)}
                     className={cn(
                       'block py-2 text-[clamp(2.45rem,9.5vw,5.25rem)] font-semibold uppercase leading-[1.1] tracking-[-0.05em] text-white transition-[opacity,transform] duration-300 hover:translate-x-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white',
                       isActive(item.href) ? 'opacity-100' : 'opacity-85 hover:opacity-100'

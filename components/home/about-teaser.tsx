@@ -10,6 +10,7 @@ import { Container } from '../container'
 export function AboutTeaser() {
   const { language } = useLanguage()
 
+  const initialAnchor = useRef(true)
   const [colorPortrait, setColorPortrait] = useState(false)
   const section = useRef<HTMLElement>(null)
 
@@ -72,6 +73,11 @@ export function AboutTeaser() {
     const resize = new ResizeObserver(measure)
     resize.observe(hero)
     measure()
+    if (initialAnchor.current && window.location.hash === '#sobre-mi' && window.scrollY === 0) {
+      root.scrollIntoView({ block: 'start', behavior: 'instant' })
+      paint()
+    }
+    initialAnchor.current = false
     window.addEventListener('scroll', schedule, { passive: true })
     reduced.addEventListener('change', measure)
     return () => {
@@ -97,7 +103,7 @@ export function AboutTeaser() {
                 <button
                   type="button"
                   aria-pressed={colorPortrait}
-                  aria-label={copy(language, 'Carmen María, retrato en color', 'Carmen María, colour portrait')}
+                  title={copy(language, 'Cambiar el color del retrato', 'Toggle portrait colour')}
                   onClick={() => setColorPortrait(value => !value)}
                   className="cursor-pointer underline decoration-[0.045em] underline-offset-[0.12em] focus-visible:outline-2"
                 >Carmen María</button>
