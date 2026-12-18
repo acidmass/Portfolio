@@ -58,8 +58,7 @@ export function AboutTeaser() {
       if (!root || !(hero instanceof HTMLElement)) return
       lastProgress = -1
       header = parseFloat(getComputedStyle(hero).top) || 0
-      distance = reduced.matches ? 0 : hero.offsetHeight * 0.86
-      root.style.marginTop = reduced.matches ? '' : `${distance - hero.offsetHeight}px`
+      distance = reduced.matches ? 0 : hero.offsetHeight
       paint()
     }
 
@@ -99,7 +98,7 @@ export function AboutTeaser() {
               <Image src={src} alt={src === about.photo ? site.name : ''} fill sizes={span ? '60vw' : '33vw'} className={`object-cover ${crop}`} />
             </div>
           ))}
-          <h1 id="about-title" className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-[3vw] bg-gradient-to-t from-black/75 to-transparent px-[3vw] pt-[3vw] pb-[1.7vw] whitespace-nowrap text-[min(9.2vw,17svh)] font-medium leading-none tracking-[-0.075em] text-white opacity-[var(--intro-opacity,1)] motion-safe:transition-opacity">
+          <h1 id="about-title" className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-[3vw] bg-gradient-to-t from-black/80 via-black/40 to-transparent px-[3vw] pt-[3vw] pb-[1.7vw] whitespace-nowrap text-[min(9.2vw,17svh)] font-medium leading-none tracking-[-0.075em] text-white opacity-[var(--intro-opacity,1)] motion-safe:transition-opacity">
             <span>Carmen</span>{' '}
             <span aria-hidden="true" className="h-px flex-1 bg-white" />
             <span>María Pérez</span>
