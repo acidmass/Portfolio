@@ -30,6 +30,7 @@ export function AboutTeaser() {
     const panel = title.closest('div[data-profile]')
     const header = document.querySelector('header')
     if (!(panel instanceof HTMLElement)) return
+    const actions = panel.querySelector<HTMLElement>('details')?.parentElement
     const words = Array.from(title.querySelectorAll('span'))
     const pills = Array.from(panel.querySelectorAll<HTMLElement>('.skills-reveal-pill'))
     let frame = 0
@@ -41,7 +42,7 @@ export function AboutTeaser() {
       const rect = path.getBoundingClientRect()
       const progress = distance ? Math.max(0, Math.min(1, -rect.top / distance)) : 1
       const bar = header?.offsetHeight ?? 0
-      const overBlue = rect.bottom > bar && (distance ? progress > 0.39 : rect.top < bar)
+      const overBlue = rect.bottom > bar && (distance ? progress > 0.348 : rect.top < bar)
       const mode = distance && progress > 0 && progress < 0.56 ? (overBlue ? 'edge' : 'clear') : overBlue ? 'blue' : ''
       if (header && header.dataset.profile !== mode) header.dataset.profile = mode
       if (progress === previous) return
@@ -50,17 +51,18 @@ export function AboutTeaser() {
       const rise = Math.min(1, progress / 0.55)
       veil.style.transform = `translate3d(0, ${100 - rise * 201}%, 0)`
       hero.inert = distance > 0 && progress > 0.28
-      panel.inert = progress < 0.4
-      panel.style.pointerEvents = progress < 0.4 ? 'none' : 'auto'
-      panel.style.opacity = String(ramp(progress, 0.39, 0.53))
-      panel.style.transform = `translateY(${(1 - ramp(progress, 0.39, 0.7)) * 18}px)`
-      panel.style.setProperty('--actions', String(ramp(progress, 0.80, 0.97)))
+      panel.inert = progress < 0.32
+      panel.style.pointerEvents = progress < 0.32 ? 'none' : 'auto'
+      if (actions) actions.inert = progress < 0.81
+      panel.style.opacity = String(ramp(progress, 0.285, 0.405))
+      panel.style.transform = `translateY(${(1 - ramp(progress, 0.285, 0.56)) * 18}px)`
+      panel.style.setProperty('--actions', String(ramp(progress, 0.78, 0.94)))
       words.forEach((word, i) => {
-        const start = 0.42 + 0.32 * i / words.length
-        word.style.opacity = String(0.32 + 0.68 * ramp(progress, start, start + 0.12))
+        const start = 0.305 + 0.405 * i / words.length
+        word.style.opacity = String(0.4 + 0.6 * ramp(progress, start, start + 0.12))
       })
       pills.forEach((pill, i) => {
-        const start = 0.68 + 0.19 * i / pills.length
+        const start = 0.65 + 0.19 * i / pills.length
         const amount = ramp(progress, start, start + 0.12)
         pill.style.opacity = String(amount)
         pill.style.transform = `translateY(${(1 - amount) * 9}px)`
@@ -126,7 +128,7 @@ export function AboutTeaser() {
               <div className="mt-6 opacity-[var(--actions,1)] md:mt-9">
                 <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
                   <p className="max-w-[37ch] text-base leading-snug tracking-tight md:text-xl">
-                    {copy(language, 'Busco un equipo donde diseñar y desarrollar webs.', 'I’m looking to bring my web experience to a design and development team.')}
+                    {copy(language, 'Busco un equipo de diseño y desarrollo.', 'I’m looking to join a design and development team.')}
                   </p>
                   <div className="flex flex-wrap items-center gap-4 text-sm font-medium md:gap-6">
                     <a href={`mailto:${site.email}`} className="inline-flex min-h-11 items-center rounded-full bg-white px-5 text-[#002FA7] hover:bg-white/90">
