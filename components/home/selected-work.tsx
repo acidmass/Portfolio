@@ -15,9 +15,6 @@ export function SelectedWork() {
   return (
     <section id="selected-work" tabIndex={-1} aria-labelledby="selected-title" className="relative z-20 bg-[var(--portfolio-soft)] text-[var(--portfolio-ink)]">
       <Container className="py-16 md:py-24">
-        <p className="mb-5 text-xs font-medium uppercase tracking-[.12em] text-[#002FA7]">
-          {copy(language, 'Una selección de mi trabajo', 'A selection of my work')}
-        </p>
         <h2 id="selected-title" className="max-w-3xl text-4xl font-semibold leading-[1.08] tracking-[-.04em] md:text-6xl">
           {copy(language, 'Proyectos seleccionados', 'Selected work')}
         </h2>

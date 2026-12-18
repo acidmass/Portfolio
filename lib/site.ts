@@ -11,7 +11,7 @@ export const site = {
 
 export const navigation = [
   { href: '/work', label: 'Proyectos' },
-  { href: '/about', label: 'Sobre mí' },
+  { href: '/#sobre-mi', label: 'Sobre mí' },
   { href: '/contact', label: 'Contacto' },
 ]
 
@@ -40,14 +40,14 @@ export const about = {
       title: 'Diseño y desarrollo web', titleEn: 'Web design and development',
       skills: ['WordPress', 'Elementor', 'HTML', 'CSS', 'JavaScript'],
       detail: 'Simuladores Deportivos Virtuales · 2026',
-      description: 'Rediseño y maquetación de páginas en WordPress y Elementor, adaptación responsive y desarrollo de componentes e interacciones con HTML, CSS y JavaScript. Trabajo en la presentación de productos, servicios y contenidos de la marca.',
-      descriptionEn: 'Website redesign and page layouts in WordPress and Elementor, responsive adaptations, and components and interactions built with HTML, CSS and JavaScript. Work on the presentation of the brand’s products, services and content.',
+      description: 'Trabajé en el rediseño de Caza desde Casa y en la portada de Deportes desde Casa. Adapté los diseños a móvil con WordPress y Elementor e implementé filtros y acordeones para consultar el catálogo y las características de los simuladores.',
+      descriptionEn: 'I worked on the Caza desde Casa redesign and the Deportes desde Casa homepage. I adapted layouts for mobile in WordPress and Elementor and implemented filters and accordions for browsing the catalogue and simulator specifications.',
     },
     {
       title: 'Prácticas de diseño gráfico', titleEn: 'Graphic design internship',
       skills: ['Composición', 'Tipografía', 'Jerarquía visual'],
       detail: 'Casaú Estudio · Murcia · 2026',
-      description: 'Apoyo en proyectos de diseño gráfico y piezas de comunicación, aplicando criterios de composición, jerarquía visual, tipografía y coherencia de marca.',
+      description: 'Colaboré en piezas de comunicación gráfica, ajustando la composición y la jerarquía tipográfica a la identidad visual de cada marca.',
       descriptionEn: 'Supported graphic design and communication projects, applying principles of composition, visual hierarchy, typography and brand consistency.',
     },
   ],

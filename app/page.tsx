@@ -1,5 +1,5 @@
 import { pageMetadata } from '@/lib/page-metadata'
-import { AboutTeaser } from '@/components/home/about-teaser'
+import { AboutTeaser, ProfileHistory } from '@/components/home/about-teaser'
 import { Hero } from '@/components/home/hero'
 import { SelectedWork } from '@/components/home/selected-work'
 
@@ -12,6 +12,7 @@ export default function HomePage() {
         <Hero />
         <AboutTeaser />
       </div>
+      <ProfileHistory />
       <SelectedWork />
     </>
   )

@@ -15,10 +15,7 @@ export function SiteFooter() {
       <Container className="pt-16 pb-8 md:pt-24 md:pb-10">
         <div className="grid gap-10 md:grid-cols-12 md:items-end md:gap-8">
           <div className="md:col-span-8">
-            <p className="text-sm font-medium text-white/75">
-              {copy(language, '¿Hablamos?', 'Let’s talk')}
-            </p>
-            <h2 className="mt-4 max-w-[820px] text-balance text-4xl font-semibold leading-tight tracking-tight sm:text-5xl md:text-6xl">
+            <h2 className="max-w-[820px] text-balance text-4xl font-semibold leading-tight tracking-tight sm:text-5xl md:text-6xl">
               {copy(language, 'Sigamos en contacto.', 'Let’s stay in touch.')}
             </h2>
             <p className="mt-5 max-w-xl text-sm leading-relaxed text-white/80 md:text-base">
